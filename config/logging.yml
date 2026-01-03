@@ -1,0 +1,38 @@
+version: 1
+formatters:
+  simple:
+    format: '%(asctime)s - %(name)s - %(levelname)s - %(message)s'
+  detailed:
+    format: '%(asctime)s - %(name)s - %(levelname)s - [%(filename)s:%(lineno)d] - %(message)s'
+handlers:
+  console:
+    class: logging.StreamHandler
+    level: INFO
+    formatter: simple
+    stream: ext://sys.stdout
+  file_info:
+    class: logging.handlers.RotatingFileHandler
+    level: INFO
+    formatter: detailed
+    filename: logs/info.log
+    maxBytes: 5242880 # 5MB máximo por archivo
+    backupCount: 3     # Guarda hasta 3 archivos viejos
+    encoding: utf8
+    delay: True
+  file_error:
+    class: logging.handlers.RotatingFileHandler
+    level: ERROR
+    formatter: detailed
+    filename: logs/error.log
+    maxBytes: 2097152 # 2MB máximo
+    backupCount: 5
+    encoding: utf8
+    delay: True
+loggers:
+  etl_logger:
+    level: INFO 
+    handlers: [console, file_info, file_error]
+    propagate: no
+root:
+  level: WARNING
+  handlers: [console]

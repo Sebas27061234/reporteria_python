@@ -1,0 +1,895 @@
+# Rutas Principales
+rutas:
+  origen: "X:\\"
+  macros: '.\data\macros'
+  plantillas: '.\data\plantillas'
+
+#Configuracion base de datos
+database:
+  mails:
+    server: '118.185.8.13'
+    base_datos: 'msdb'
+  reports:
+    server: '118.185.8.13'
+    base_datos: 'ControlContable'
+
+#Configuración para el Reporte: Centros ---
+centros:
+  ruta_origen: 'Z:\\P044069 - Sebastian Castro\centros'
+  archivo_origen_txt: 'CATALOGO_CENTROS_{mm}{dd}.csv'
+  ruta_destino: '.\temp'
+  archivo_destino: 'CATALOGO_CENTROS_{dd}.{mm}.{aaaa}.csv'
+  sep_origen: ';'
+  database_table: 'NEWCENTROS_ETLS'
+  plantilla_excel: 'CENTROS.xlsx'
+
+
+# --- Configuración para el Reporte: Plan de Cuentas ---
+plan_cuentas:
+  archivo_origen_txt: 'PLANCTAS.txt'
+  plantilla_excel: 'PLANCTAS.xlsx'
+  archivo_macro: 'MACRO - PLANCTAS.xlsm'
+  archivo_destino: 'PLANCTAS {dd}.{mm}.{aaaa}.xlsx'
+  archivo_destino_secundario: 'PLANCTAS.xlsx'
+  nombre_macro: 'FORMAT_PLANCTAS'
+  ruta_respaldo: 'Z:\\ETLS\COMPLEMENTARIOS\TABLAS ADICIONALES'
+  ruta_destino: 'O:\\Control Contable\Plan ctas\Altamira\{aaaa}\{mm}'
+  ruta_destino_secundario: 'Z:\\PUENTES PRUEBA\CG_MENSUAL'
+  macro_parametros: ['fecha', 'ruta']
+  
+  columnas_a_pegar:
+    - 'Campo 1'
+    - 'Cod Cta'
+    - 'D C'
+    - 'Descripción'
+    - 'C Resp'
+    - 'Ind E'
+    - 'Ind U'
+    - 'Cloap A'
+    - 'Tipo Apun'
+    - 'C Gest'
+    - 'C Con'
+    - 'NeoCon 2'
+    - 'Ind Cto'
+    - 'Rubros'
+    - 'Subsid'
+    - 'Anex 10'
+    - 'Cepro'
+    - 'IGV'
+    - 'TRIB'
+    - 'S Cero'
+    - 'BC'
+    - 'INFLAC'
+    - 'ENC'
+    - 'CV'
+    - 'CCJ'
+    - 'INT'
+    - 'RC'
+    - 'EST CTA'
+    - 'T CTA'
+    - 'T CTA ORD'
+    - 'F ALTA'
+    - 'CONTR RTDOS'
+    - 'F BAJA'
+    - 'IND CIERRE'
+    - 'F U MOD'
+    - 'REF CUADR'
+    - 'CONTR ORD'
+    - 'CTA CONTRAV'
+    - 'N AUTOR'
+    - 'SIGNO INIC'
+    - 'CTRL IMP'
+    - 'CLAVE OPER'
+    - 'C CONT 01'
+    - 'C CONT 02'
+    - 'T MON'
+    - 'SOLO MON'
+    - 'EST'
+    - 'PARTIDA'
+    - 'CTRO ORIG 1'
+    - 'CTRO ORIG 2'
+    - 'CTRO ORIG 3'
+    - 'CTRO ORIG 4'
+    - 'CTRO ORIG 5'
+    - 'VAR ORIG 1'
+    - 'VAR ORIG 2'
+    - 'VAR ORIG 3'
+    - 'T CTRO DEST'
+    - 'XXXXX'
+
+  colspecs:
+    - [0,1,"Campo 1"]
+    - [1,16,"Cod Cta"]
+    - [16,18,"D C"]
+    - [18,63,"Descripción"]
+    - [63,67,"C Resp"]
+    - [67,68,"Ind E"]
+    - [68,69,"Ind U"]
+    - [69,70,"Cloap A"]
+    - [70,71,"Tipo Apun"]
+    - [71,78,"C Gest"]
+    - [78,83,"C Con"]
+    - [83,88,"NeoCon 2"]
+    - [88,89,"Ind Cto"]
+    - [89,91,"Rubros"]
+    - [91,92,"Subsid"]
+    - [92,93,"Anex 10"]
+    - [93,94,"Cepro"]
+    - [94,97,"IGV"]
+    - [97,98,"TRIB"]
+    - [98,99,"S Cero"]
+    - [99,100,"BC"]
+    - [100,101,"INFLAC"]
+    - [101,103,"ENC"]
+    - [103,104,"CV"]
+    - [104,105,"CCJ"]
+    - [105,106,"INT"]
+    - [106,108,"RC"]
+    - [108,109,"EST CTA"]
+    - [109,110,"T CTA"]
+    - [110,111,"T CTA ORD"]
+    - [111,121,"F ALTA"]
+    - [121,139,"CONTR RTDOS"]
+    - [139,149,"F BAJA"]
+    - [149,150,"IND CIERRE"]
+    - [150,160,"F U MOD"]
+    - [160,162,"REF CUADR"]
+    - [162,180,"CONTR ORD"]
+    - [180,189,"CTA CONTRAV"]
+    - [189,190,"N AUTOR"]
+    - [190,191,"SIGNO INIC"]
+    - [191,206,"CTRL IMP"]
+    - [206,217,"CLAVE OPER"]
+    - [217,219,"C CONT 01"]
+    - [219,222,"C CONT 02"]
+    - [222,223,"T MON"]
+    - [223,226,"SOLO MON"]
+    - [226,230,"EST"]
+    - [230,239,"PARTIDA"]
+    - [239,240,"CTRO ORIG 1"]
+    - [240,241,"CTRO ORIG 2"]
+    - [241,242,"CTRO ORIG 3"]
+    - [242,243,"CTRO ORIG 4"]
+    - [243,244,"CTRO ORIG 5"]
+    - [244,245,"VAR ORIG 1"]
+    - [245,297,"VAR ORIG 2"]
+    - [297,349,"VAR ORIG 3"]
+    - [349,350,"T CTRO DEST"]
+    - [350,360,"XXXXX"]
+
+# --- Configuración para el Reporte: QH80 ---
+qh80:
+  archivo_origen_txt: 'DETCTA_INV_{mm}{dd}.txt'
+  plantilla_excel: 'QH80.xlsx'
+  archivo_destino: 'QH80-V.xlsx'
+  ruta_destino: 'Z:\\ETLS\COMPLEMENTARIOS\TABLAS ADICIONALES'
+
+  columnas_a_pegar:
+    - 'COD BCO'
+    - 'INT'
+    - 'COD CTA'
+
+  colspecs:
+    - [0, 4, "COD BCO"]
+    - [4, 6, "INT"]
+    - [6, ~, "COD CTA"]
+
+# --- Configuración para el Reporte: Mov Suspenso ---
+mov_suspenso:
+  archivo_origen_txt: 'MOVSUSPENSO{aa}{mm}{dd}.txt'
+  plantilla_excel: 'MOVSUSPENSO.xlsx'
+  archivo_macro: 'MACRO - MOVSUSPENSO.xlsm'
+  archivo_destino: 'MOVSUSPENSO_{dd}{mm}.xlsx'
+  nombre_macro: 'FORMAT_MOVSUSPENSO'
+  ruta_destino: 'O:\\Control Contable\Mov Susp\{aaaa}\{mm}'
+  macro_parametros: ['ruta']
+  
+  columnas_a_pegar:
+    - 'EMPRESA'
+    - 'CLVINT'
+    - 'FECON'
+    - 'FECOP'
+    - 'PRODUCTO'
+    - 'SUBPROD'
+    - 'GARANTIA'
+    - 'TIPPLAZO'
+    - 'PLAZO'
+    - 'SUBSECTOR'
+    - 'SECTOR'
+    - 'CNAE'
+    - 'EMPTUTEL'
+    - 'AMBITO'
+    - 'MOROSIDAD'
+    - 'INVERSION'
+    - 'OPERACION'
+    - 'CODCONTAB'
+    - 'DIVISA'
+    - 'TIPDIVISA'
+    - 'FILLER'
+    - 'VARIOS'
+    - 'CEOPE'
+    - 'CEORIGEN'
+    - 'CEDESTIN'
+    - 'NUMOD'
+    - 'NUMOH'
+    - 'IMPD'
+    - 'IMPH'
+    - 'IMPDDIV'
+    - 'IMPHDIV'
+    - 'INDCORR'
+    - 'CTAAPLID'
+    - 'HACTRGEN'
+    - 'NUCTA'
+    - 'TICTA'
+    - 'GRUPOMIS'
+    - 'SADATMIS'
+    - 'SAYROTAC'
+    - 'FILL1'
+
+  colspecs:
+    - [0,4,'EMPRESA']
+    - [4,7,'CLVINT']
+    - [7,15,'FECON']
+    - [15,23,'FECOP']
+    - [23,25,'PRODUCTO']
+    - [25,29,'SUBPROD']
+    - [29,32,'GARANTIA']
+    - [32,33,'TIPPLAZO']
+    - [33,36,'PLAZO']
+    - [36,37,'SUBSECTOR']
+    - [37,39,'SECTOR']
+    - [39,44,'CNAE']
+    - [44,48,'EMPTUTEL']
+    - [48,50,'AMBITO']
+    - [50,51,'MOROSIDAD']
+    - [51,52,'INVERSION']
+    - [52,55,'OPERACION']
+    - [55,60,'CODCONTAB']
+    - [60,63,'DIVISA']
+    - [63,64,'TIPDIVISA']
+    - [64,74,'FILLER']
+    - [74,92,'VARIOS']
+    - [92,96,'CEOPE']
+    - [96,100,'CEORIGEN']
+    - [100,104,'CEDESTIN']
+    - [104,111,'NUMOD']
+    - [111,118,'NUMOH']
+    - [118,133,'IMPD']
+    - [133,148,'IMPH']
+    - [148,163,'IMPDDIV']
+    - [163,178,'IMPHDIV']
+    - [178,179,'INDCORR']
+    - [179,197,'CTAAPLID']
+    - [197,201,'HACTRGEN']
+    - [201,216,'NUCTA']
+    - [216,217,'TICTA']
+    - [217,226,'GRUPOMIS']
+    - [226,248,'SADATMIS']
+    - [248,250,'SAYROTAC']
+    - [250,~,'FILL1']
+
+# --- Configuración para el Reporte: SCR ---
+scr:
+  plantilla_excel: 'SCR_GD.xlsx'
+  archivo_macro: 'MACRO - SCR_GD.xlsm'
+  archivo_destino: 'SCR_{dd}{mm}{aaaa}_CONTRATOS.xlsx'
+  nombre_macro: 'FORMAT_SCR'
+  ruta_destino: 'O:\\Control Contable\S-C-R\{aaaa}\{mm}'
+  macro_parametros: ['ruta','ruta_s']
+
+  mov_suspenso:
+    archivo_origen_txt: 'MOVSUSPENSO{aa}{mm}{dd}.txt'
+    
+    columnas_a_pegar:
+      - 'EMPRESA'
+      - 'CLVINT'
+      - 'FECON'
+      - 'FECOP'
+      - 'PRODUCTO'
+      - 'SUBPROD'
+      - 'GARANTIA'
+      - 'TIPPLAZO'
+      - 'PLAZO'
+      - 'SUBSECTOR'
+      - 'SECTOR'
+      - 'CNAE'
+      - 'EMPTUTEL'
+      - 'AMBITO'
+      - 'MOROSIDAD'
+      - 'INVERSION'
+      - 'OPERACION'
+      - 'CODCONTAB'
+      - 'DIVISA'
+      - 'TIPDIVISA'
+      - 'FILLER'
+      - 'VARIOS'
+      - 'CEOPE'
+      - 'CEORIGEN'
+      - 'CEDESTIN'
+      - 'NUMOD'
+      - 'NUMOH'
+      - 'IMPD'
+      - 'IMPH'
+      - 'IMPDDIV'
+      - 'IMPHDIV'
+      - 'INDCORR'
+      - 'CTAAPLID'
+      - 'HACTRGEN'
+      - 'NUCTA'
+      - 'TICTA'
+      - 'GRUPOMIS'
+      - 'SADATMIS'
+      - 'SAYROTAC'
+      - 'FILL1'
+
+    colspecs:
+      - [0,4,'EMPRESA']
+      - [4,7,'CLVINT']
+      - [7,15,'FECON']
+      - [15,23,'FECOP']
+      - [23,25,'PRODUCTO']
+      - [25,29,'SUBPROD']
+      - [29,32,'GARANTIA']
+      - [32,33,'TIPPLAZO']
+      - [33,36,'PLAZO']
+      - [36,37,'SUBSECTOR']
+      - [37,39,'SECTOR']
+      - [39,44,'CNAE']
+      - [44,48,'EMPTUTEL']
+      - [48,50,'AMBITO']
+      - [50,51,'MOROSIDAD']
+      - [51,52,'INVERSION']
+      - [52,55,'OPERACION']
+      - [55,60,'CODCONTAB']
+      - [60,63,'DIVISA']
+      - [63,64,'TIPDIVISA']
+      - [64,74,'FILLER']
+      - [74,92,'VARIOS']
+      - [92,96,'CEOPE']
+      - [96,100,'CEORIGEN']
+      - [100,104,'CEDESTIN']
+      - [104,111,'NUMOD']
+      - [111,118,'NUMOH']
+      - [118,133,'IMPD']
+      - [133,148,'IMPH']
+      - [148,163,'IMPDDIV']
+      - [163,178,'IMPHDIV']
+      - [178,179,'INDCORR']
+      - [179,197,'CTAAPLID']
+      - [197,201,'HACTRGEN']
+      - [201,216,'NUCTA']
+      - [216,217,'TICTA']
+      - [217,226,'GRUPOMIS']
+      - [226,248,'SADATMIS']
+      - [248,250,'SAYROTAC']
+      - [250,~,'FILL1']
+  
+  suspensos:
+    archivo_origen_txt: 'S-{aa}{mm}{dd}.txt'
+
+    columnas_a_pegar:
+      - 'A'
+      - 'DESCRIPCION_1'
+      - 'DESCRIPCION_2'
+      - 'INT'
+      - 'F.CONTAB'
+      - 'ORIGEN'
+      - 'DEST.'
+      - 'OPER.'
+      - 'CORR.'
+      - 'CTAAPLID'
+      - 'o'
+      - 'DIV.'
+      - 'DEBE'
+      - 'HABER'
+      - 'DEBE - DIV'
+      - 'HABER - DIV'
+      - '-'
+      - 'PROD'
+      - 'SUBPROD'
+      - 'GAR'
+      - 'TPLZ'
+      - 'PLZ'
+      - 'SUBS'
+      - 'BE'
+      - 'CNAE'
+      - 'EMP'
+      - 'AMB'
+      - 'MOR'
+      - 'INV'
+      - 'OP'
+      - 'COD'
+      - 'DIV'
+      - 'CTA2'
+
+    colspecs:
+      - [0,4,'A']
+      - [4,50,'DESCRIPCION_1']
+      - [50,90,'DESCRIPCION_2']
+      - [90,94,'INT']
+      - [94,104,'F.CONTAB']
+      - [104,114,'ORIGEN']
+      - [114,121,'DEST.']
+      - [121,126,'OPER.']
+      - [126,133,'CORR.']
+      - [133,156,'o']
+      - [156,160,'DIV.']
+      - [160,196,'DEBE']
+      - [196,219,'HABER']
+      - [219,242,'DEBE - DIV']
+      - [242,265,'HABER - DIV']
+      - [265,277,'COL15']
+      - [277,280,'COL16']
+      - [280,282,'PROD']
+      - [282,287,'COL18']
+      - [287,291,'SUBPROD']
+      - [291,295,'COL20']
+      - [295,298,'GAR']
+      - [298,303,'COL22']
+      - [303,305,'TPLZ']
+      - [305,308,'COL24']
+      - [308,311,'PLZ']
+      - [311,315,'COL26']
+      - [315,316,'SUBS']
+      - [316,318,'COL28']
+      - [318,320,'BE']
+      - [320,324,'COL30']
+      - [324,329,'CNAE']
+      - [329,332,'COL32']
+      - [332,336,'EMP']
+      - [336,339,'COL34']
+      - [339,341,'AMB']
+      - [341,345,'COL36']
+      - [345,347,'MOR']
+      - [347,351,'COL38']
+      - [351,352,'INV']
+      - [352,355,'COL40']
+      - [355,358,'OP']
+      - [358,361,'COL42']
+      - [361,366,'COD']
+      - [366,370,'COL44']
+      - [370,375,'DIV']
+      - [375,379,'COL46']
+      - [379,~,'CTA2']
+  
+  compensaciones:
+    archivo_origen_txt: 'C-{aa}{mm}{dd}.txt'
+
+    columnas_a_pegar:
+      - 'A'
+      - 'DESCRIPCION'
+      - 'INT'
+      - 'F.CONTAB'
+      - 'ORIGEN'
+      - 'DEST.'
+      - 'OPER.'
+      - 'CORR.'
+      - 'o'
+      - 'CTA'
+      - 'o2'
+      - 'DIV.'
+      - 'DEBE'
+      - 'HABER'
+      - 'DEBE - DIV'
+      - 'HABER - DIV'
+      - '-'
+      - 'PROD'
+      - 'SUBPROD'
+      - 'GAR'
+      - 'TPLZ'
+      - 'PLZ'
+      - 'SUBS'
+      - 'BE'
+      - 'CNAE'
+      - 'EMP'
+      - 'AMB'
+      - 'MOR'
+      - 'INV'
+      - 'OP'
+      - 'COD'
+      - 'DIV'
+      - 'CTA2'
+
+    colspecs:
+      - [0,4,'A']
+      - [4,50,'DESCRIPCION_1']
+      - [50,90,'DESCRIPCION_2']
+      - [90,94,'INT']
+      - [94,104,'F.CONTAB']
+      - [104,114,'ORIGEN']
+      - [114,121,'DEST.']
+      - [121,126,'OPER.']
+      - [126,133,'CORR.']
+      - [133,153,'o']
+      - [153,158,'DIV.']
+      - [158,173,'o2']
+      - [173,196,'DEBE']
+      - [196,219,'HABER']
+      - [219,242,'DEBE - DIV']
+      - [242,265,'HABER - DIV']
+      - [265,277,'COL16']
+      - [277,280,'COL17']
+      - [280,282,'PROD']
+      - [282,287,'COL19']
+      - [287,291,'SUBPROD']
+      - [291,295,'COL21']
+      - [295,298,'GAR']
+      - [298,303,'COL23']
+      - [303,305,'TPLZ']
+      - [305,308,'COL25']
+      - [308,311,'PLZ']
+      - [311,315,'COL27']
+      - [315,316,'SUBS']
+      - [316,318,'COL29']
+      - [318,320,'BE']
+      - [320,324,'COL31']
+      - [324,329,'CNAE']
+      - [329,332,'COL33']
+      - [332,336,'EMP']
+      - [336,339,'COL35']
+      - [339,341,'AMB']
+      - [341,345,'COL37']
+      - [345,347,'MOR']
+      - [347,351,'COL39']
+      - [351,352,'INV']
+      - [352,355,'COL41']
+      - [355,358,'OP']
+      - [358,361,'COL43']
+      - [361,366,'COD']
+      - [366,370,'COL45']
+      - [370,375,'DIV']
+      - [375,379,'COL47']
+      - [379,~,'CTA2']
+
+  rechazos:
+    archivo_origen_txt: 'R-{aa}{mm}{dd}.txt'
+
+    columnas_a_pegar:
+      - 'A'
+      - 'DESCRIPCION'
+      - 'INT'
+      - 'F.CONTAB'
+      - 'ORIGEN'
+      - 'DEST.'
+      - 'OPER.'
+      - 'CORR.'
+      - 'CUENTA'
+      - 'DEBE'
+      - 'HABER'
+      - 'DEBE - DIV'
+      - 'HABER - DIV'
+      - '-'
+      - 'PROD'
+      - 'SUBPROD'
+      - 'GAR'
+      - 'TPLZ'
+      - 'PLZ'
+      - 'SUBS'
+      - 'BE'
+      - 'CNAE'
+      - 'EMP'
+      - 'AMB'
+      - 'MOR'
+      - 'INV'
+      - 'OP'
+      - 'COD'
+      - 'DIV'
+      - 'CTA2'
+
+    colspecs:
+      - [0,4,'A']
+      - [4,50,'DESCRIPCION_1']
+      - [50,90,'DESCRIPCION_2']
+      - [90,94,'INT']
+      - [94,104,'F.CONTAB']
+      - [104,114,'ORIGEN']
+      - [114,121,'DEST.']
+      - [121,126,'OPER.']
+      - [126,133,'CORR.']
+      - [133,158,'o']
+      - [158,161,'DIV.']
+      - [161,196,'DEBE']
+      - [196,219,'HABER']
+      - [219,242,'DEBE - DIV']
+      - [242,265,'HABER - DIV']
+      - [265,277,'COL15']
+      - [277,280,'COL16']
+      - [280,282,'PROD']
+      - [282,287,'COL18']
+      - [287,291,'SUBPROD']
+      - [291,295,'COL20']
+      - [295,298,'GAR']
+      - [298,303,'COL22']
+      - [303,305,'TPLZ']
+      - [305,308,'COL24']
+      - [308,311,'PLZ']
+      - [311,315,'COL26']
+      - [315,316,'SUBS']
+      - [316,318,'COL28']
+      - [318,320,'BE']
+      - [320,324,'COL30']
+      - [324,329,'CNAE']
+      - [329,332,'COL32']
+      - [332,336,'EMP']
+      - [336,339,'COL34']
+      - [339,341,'AMB']
+      - [341,345,'COL36']
+      - [345,347,'MOR']
+      - [347,351,'COL38']
+      - [351,352,'INV']
+      - [352,355,'COL40']
+      - [355,358,'OP']
+      - [358,361,'COL42']
+      - [361,366,'COD']
+      - [366,370,'COL44']
+      - [370,375,'DIV']
+      - [375,379,'COL46']
+      - [379,~,'CTA2']
+
+  ristra:
+    archivo_origen_txt: 'RISTRAS_{mm}{dd}.txt'
+  
+    colspecs:
+      - [0,3,'FILL']
+      - [3,6,'INT']
+      - [6,21,'CUENTA']
+      - [21,32,'FECHA_RISTRA']
+      - [32,34,'PRODUCTO']
+      - [34,38,'SUBPRODUCTO']
+      - [38,41,'GARANTIA']
+      - [41,42,'TIPO_PLAZO']
+      - [42,45,'PLAZO']
+      - [45,46,'SECTOR']
+      - [46,48,'SUBSECTOR']
+      - [48,53,'CNAE']
+      - [53,57,'ETUTELADA']
+      - [57,59,'AMBITO']
+      - [59,60,'MOROSIDAD']
+      - [60,61,'INVERSION']
+      - [61,64,'COD_OPER']
+      - [64,66,'CONCEPTO']
+      - [66,69,'SUBCONCEPTO']
+      - [69,72,'COD_DIVISA']
+      - [72,73,'DIVISA']
+      - [73,103,'CTA2']
+      - [103,~,'MIS']
+
+# --- Configuración para el Reporte: Saldos Diarios x CTA MN ---
+saldos_cta_mn:
+  archivo_origen_txt: 'SALDIAMN.txt'
+  plantilla_excel: 'SALDO DIARIO MN 1HAQL191.xlsx'
+  archivo_macro: 'MACRO - SALDO DIARIO.xlsm'
+  archivo_destino: 'SALDO DIARIO MN {dd}{mm}{aa} 1HAQL191.xlsx'
+  archivo_destino_reproceso: 'SALDO DIARIO MN {dd1}{mm1}{aa1} AL {dd2}{mm2}{aa2} 1HAQL191.xlsx'
+  nombre_macro: 'FORMAT_SALD_CTA'
+  ruta_destino: 'O:\\Control Contable\Saldos Contables\{aaaa}\{mm}'
+  ruta_respaldo: 'O:\\Control Contable\\SALDIAMN'
+  archivo_respaldo: 'SALDIAMN_{dd}{mm}{aa}.txt'
+  macro_parametros: ['fecha', 'ruta']
+  
+  columnas_a_pegar:
+    - 'T MONEDA'
+    - 'C RESP'
+    - 'F_CONT'
+    - 'F_PROC'
+    - 'CTA'
+    - 'DESCR_CTA'
+    - 'S_ANTERIOR'
+    - 'DEBE'
+    - 'HABER'
+    - 'S_ACTUAL'
+    - 'INDIC_U'
+    - 'C_GEST'
+    - 'C_CONTR'
+    - 'TIPO_APUN'
+    - 'F16'
+    - 'CLOAP_A'
+    - 'G_BC'
+    - 'INT'
+    - 'IND_CIERRE'
+
+  colspecs:
+    - [0,5,'EMP']
+    - [5,12,'T_MONEDA']
+    - [12,14,'Campo3']
+    - [14,24,'Column3']
+    - [24,26,'Column4']
+    - [26,40,'Column5']
+    - [40,51,'F_CONT']
+    - [51,62,'F_PROC']
+    - [62,77,'CTA']
+    - [77,103,'DESCR_CTA']
+    - [103,125,'S_ANTERIOR']
+    - [125,147,'DEBE']
+    - [147,169,'HABER']
+    - [169,192,'S_ACTUAL']
+    - [192,194,'INDIC_U']
+    - [194,196,'TIPO_APUN']
+    - [196,204,'C_GEST']
+    - [204,210,'C_CONTR']
+    - [210,213,'F_16']
+    - [213,215,'SUBS']
+    - [215,217,'A_10']
+    - [217,219,'CEP']
+    - [219,222,'IGV']
+    - [222,224,'TRIB']
+    - [224,226,'S_CERO']
+    - [226,228,'G_BC']
+    - [228,~,'Column26']
+
+# --- Configuración para el Reporte: Saldos Diarios x CTA ME ---
+saldos_cta_me:
+  archivo_origen_txt: 'SALDIAME.txt'
+  plantilla_excel: 'SALDO DIARIO ME 1HAQL192.xlsx'
+  archivo_macro: 'MACRO - SALDO DIARIO.xlsm'
+  archivo_destino: 'SALDO DIARIO ME {dd}{mm}{aa} 1HAQL192.xlsx'
+  archivo_destino_reproceso: 'SALDO DIARIO ME {dd1}{mm1}{aa1} AL {dd2}{mm2}{aa2} 1HAQL192.xlsx'
+  nombre_macro: 'FORMAT_SALDME_CTA'
+  ruta_destino: 'O:\\Control Contable\Saldos Contables\{aaaa}\{mm}'
+  macro_parametros: ['fecha', 'ruta']
+  
+  columnas_a_pegar:
+    - 'EMP'
+    - 'C RESP'
+    - 'T MONEDA'
+    - 'Campo4'
+    - 'F_CONT'
+    - 'F_PROC'
+    - 'CTA'
+    - 'DESCR_CTA'
+    - 'S_ANTERIOR'
+    - 'DEBE'
+    - 'HABER'
+    - 'S_ACTUAL'
+    - 'INDIC_U'
+    - 'C_GEST'
+    - 'C_CONTR'
+    - 'TIPO_APUN'
+    - 'F16'
+    - 'CLOAP_A'
+    - 'INT'
+
+  colspecs:
+    - [0,5,'EMP']
+    - [5,12,'T_MONEDA']
+    - [12,20,'Campo3']
+    - [20,24,'Column3']
+    - [24,26,'Column4']
+    - [26,40,'Column5']
+    - [40,51,'F_CONT']
+    - [51,62,'F_PROC']
+    - [62,77,'CTA']
+    - [77,103,'DESCR_CTA']
+    - [103,125,'S_ANTERIOR']
+    - [125,147,'DEBE']
+    - [147,169,'HABER']
+    - [169,192,'S_ACTUAL']
+    - [192,194,'INDIC_U']
+    - [194,196,'TIPO_APUN']
+    - [196,204,'C_GEST']
+    - [204,210,'C_CONTR']
+    - [210,213,'F_16']
+    - [213,215,'SUBS']
+    - [215,217,'A_10']
+    - [217,219,'CEP']
+    - [219,222,'IGV']
+    - [222,224,'TRIB']
+    - [224,226,'S_CERO']
+    - [226,228,'G_BC']
+    - [228,~,'Column26']
+
+# --- Configuración para el Reporte: Saldos Diarios x OFC MN ---
+saldos_ofc_mn:
+  archivo_origen_txt: 'SALDIAMN_CTA.txt'
+  plantilla_excel: 'SALDIAMN X_OFC.xlsx'
+  archivo_macro: 'MACRO - SALDO DIARIO.xlsm'
+  archivo_destino: 'SALDIAMN X_OFC {dd}{mm}{aaaa}.xlsx'
+  archivo_destino_reproceso: 'SALDIAMN X_OFC {dd1}{mm1}{aaaa1} AL {dd2}{mm2}{aaaa2}.xlsx'
+  nombre_macro: 'FORMAT_SALDMN_CTA_OFI'
+  ruta_destino: 'O:\\Control Contable\Saldos Contables\{aaaa}\{mm}'
+  macro_parametros: ['fecha', 'ruta']
+  
+  columnas_a_pegar:
+    - 'F_CONT'
+    - 'CTA'
+    - 'DESCR_CTA'
+    - 'OFC'
+    - 'DESCR_OFC'
+    - 'S_ANTERIOR'
+    - 'DEBE'
+    - 'HABER'
+    - 'S_ACTUAL'
+    - 'IND_U'
+    - 'T_APU'
+    - 'C_RESP'
+    - 'C_GEST'
+    - 'C_CONS'
+    - 'F16'
+    - 'CEPR'
+    - 'INT'
+    - 'IND_CIERRE'
+    - 'TIPO_APUN'
+
+  colspecs:
+    - [0,5,'C_RESP']
+    - [5,12,'DIV']
+    - [12,13,'Campo4']
+    - [13,24,'DESC_DIV']
+    - [24,26,'Campo6']
+    - [26,40,'Campo7']
+    - [40,51,'F_CONT']
+    - [51,62,'F_PROC']
+    - [62,77,'CTA']
+    - [77,115,'DESCR_CTA']
+    - [115,122,'OFC']
+    - [122,155,'DESCR_OFC']
+    - [155,177,'S_ANTERIOR']
+    - [177,199,'DEBE']
+    - [199,221,'HABER']
+    - [221,243,'S_ACTUAL']
+    - [243,246,'IND_U']
+    - [246,248,'T_APU']
+    - [248,256,'C_GEST']
+    - [256,262,'C_CONS']
+    - [262,265,'F_16']
+    - [265,267,'SUBS']
+    - [267,269,'ANEX_10']
+    - [269,271,'CEPR']
+    - [271,274,'IGV']
+    - [274,~,'Column25']
+
+# --- Configuración para el Reporte: Saldos Diarios x OFC ME ---
+saldos_ofc_me:
+  archivo_origen_txt: 'SALDIAME_CTA.txt'
+  plantilla_excel: 'SALDIAME X_OFC.xlsx'
+  archivo_macro: 'MACRO - SALDO DIARIO.xlsm'
+  archivo_destino: 'SALDIAME X_OFC {dd}{mm}{aaaa}.xlsx'
+  archivo_destino_reproceso: 'SALDIAME X_OFC {dd1}{mm1}{aaaa1} AL {dd2}{mm2}{aaaa2}.xlsx'
+  nombre_macro: 'FORMAT_SALDME_CTA_OFI'
+  ruta_destino: 'O:\\Control Contable\Saldos Contables\{aaaa}\{mm}'
+  macro_parametros: ['fecha', 'ruta']
+  
+  columnas_a_pegar:
+    - 'C_RESP'
+    - 'MON_ORIGEN'
+    - 'F_CONT'
+    - 'CTA'
+    - 'DESCR_CTA'
+    - 'OFC'
+    - 'DESCR_OFC'
+    - 'S_ANTERIOR'
+    - 'DEBE'
+    - 'HABER'
+    - 'S_ACTUAL'
+    - 'IND_U'
+    - 'T_APUN'
+    - 'F16'
+    - 'C_GEST'
+    - 'C_CON'
+    - 'CEP'
+    - 'INT'
+
+  colspecs:
+    - [0,5,'C_RESP']
+    - [5,40,'MON_ORIGEN']
+    - [40,51,'F_CONT']
+    - [51,62,'F_PROC']
+    - [62,78,'CTA']
+    - [78,115,'DESCR_CTA']
+    - [115,122,'OFC']
+    - [122,155,'DESCR_OFC']
+    - [155,177,'S_ANTERIOR']
+    - [177,199,'DEBE']
+    - [199,221,'HABER']
+    - [221,243,'S_ACTUAL']
+    - [243,246,'IND_U']
+    - [246,248,'T_APUN']
+    - [248,256,'C_GEST']
+    - [256,262,'C_CON']
+    - [262,265,'F_16']
+    - [265,267,'SUBS']
+    - [267,269,'A_10']
+    - [269,271,'CEP']
+    - [271,274,'IGV']
+    - [274,275,'TRIB']
+    - [275,~,'FIN']

@@ -1,0 +1,8 @@
+pandas
+SQLAlchemy
+PyYAML
+openpyxl
+xlwings
+dask
+pyarrow 
+pyodbc # Driver para SQL Server
