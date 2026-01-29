@@ -5,4 +5,7 @@ openpyxl
 xlwings
 dask
 pyarrow 
-pyodbc # Driver para SQL Server
+pyodbc
+rich
+inquirerpy
+selenium

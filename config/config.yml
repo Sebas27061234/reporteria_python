@@ -23,7 +23,6 @@ centros:
   database_table: 'NEWCENTROS_ETLS'
   plantilla_excel: 'CENTROS.xlsx'
 
-
 # --- Configuración para el Reporte: Plan de Cuentas ---
 plan_cuentas:
   archivo_origen_txt: 'PLANCTAS.txt'
@@ -787,6 +786,7 @@ saldos_ofc_mn:
   archivo_destino_reproceso: 'SALDIAMN X_OFC {dd1}{mm1}{aaaa1} AL {dd2}{mm2}{aaaa2}.xlsx'
   nombre_macro: 'FORMAT_SALDMN_CTA_OFI'
   ruta_destino: 'O:\\Control Contable\Saldos Contables\{aaaa}\{mm}'
+  archivo_correo_mn: 'SALDIAMN_CTA_{aaaa}{mm}{dd}.xlsx'
   macro_parametros: ['fecha', 'ruta']
   
   columnas_a_pegar:
@@ -848,6 +848,7 @@ saldos_ofc_me:
   nombre_macro: 'FORMAT_SALDME_CTA_OFI'
   ruta_destino: 'O:\\Control Contable\Saldos Contables\{aaaa}\{mm}'
   macro_parametros: ['fecha', 'ruta']
+  archivo_correo_me: 'SALDIAME_CTA_{aaaa}{mm}{dd}.xlsx'
   
   columnas_a_pegar:
     - 'C_RESP'

@@ -1,34 +1,9 @@
 import yaml
 import os
 import shutil
-import logging
-import logging.config
-import logging.handlers
-import queue
 from datetime import datetime, timedelta
 import pyodbc
-
-def setup_logging():
-    if not os.path.exists('logs'):
-        os.makedirs('logs')
-    
-    with open('config/logging.yml', 'rt') as f:
-        config = yaml.safe_load(f.read())
-    logging.config.dictConfig(config)
-
-    # 2. Obtener el logger principal
-    root_logger = logging.getLogger("etl_logger")
-
-    # 3. CREAR LA COLA ASÍNCRONA
-    # Esto hace que el ETL no se detenga a esperar que el disco escriba
-    log_queue = queue.Queue(-1)  # Cola infinita
-    queue_handler = logging.handlers.QueueHandler(log_queue)
-    
-    # El QueueListener escuchará la cola y usará los handlers del YAML para escribir
-    listener = logging.handlers.QueueListener(log_queue, *root_logger.handlers)
-    listener.start()
-
-    return root_logger
+import pandas as pd
 
 def cargar_configuracion():
     with open('config/config.yml', 'r', encoding='utf-8') as file:
@@ -50,7 +25,6 @@ def calcular_fecha_contable():
     - Dom: viernes anterior (-2 días).
     - Lun: viernes anterior (-3 días).
     """
-    print("Calculando fecha contable...")
     hoy = datetime.now()
     dia_semana = hoy.weekday() # Lunes es 0 y Domingo es 6
     feriados = cargar_feriados() # Lista de fechas de feriados
@@ -78,7 +52,7 @@ def archivo_tiene_datos(ruta_archivo):
     """Verifica si un archivo existe y no está vacío."""
     return os.path.exists(ruta_archivo) and os.path.getsize(ruta_archivo) > 0
 
-def preparar_entorno_reporte(config, tipo_reporte, fecha, nombre_archivo_origen, nombre_archivo_destino, respaldo = False):
+def preparar_entorno_reporte(logger,config, tipo_reporte, fecha, nombre_archivo_origen, nombre_archivo_destino, respaldo = False):
     """
     Realiza las operaciones de archivos previas a la transformación.
     1. Copia el archivo TXT de origen a una carpeta de respaldo.
@@ -102,6 +76,7 @@ def preparar_entorno_reporte(config, tipo_reporte, fecha, nombre_archivo_origen,
     
     # 2. Copiar la plantilla a la carpeta de destino
     shutil.copy(plantilla_origen, destino_excel)
+    logger.info(f"Plantilla copiada a destino: {destino_excel}")
     print(f"Plantilla copiada a destino: {destino_excel}")
 
     # 3. Realizar el respaldo si se activa
@@ -110,12 +85,13 @@ def preparar_entorno_reporte(config, tipo_reporte, fecha, nombre_archivo_origen,
         os.makedirs(conf_reporte['ruta_respaldo'], exist_ok=True)
         # 2. Copiar TXT a la carpeta de respaldo
         shutil.copy(origen_txt, respaldo_txt)
+        logger.info(f"Archivo de origen copiado a respaldo: {respaldo_txt}")
         print(f"Archivo de origen copiado a respaldo: {respaldo_txt}")
 
     
     return destino_excel
 
-def enviar_correos(config, asunto, cuerpo_html, archivos_adjuntos=[], destinatarios=[], copia_destinatarios=[], copia_oculta_destinatarios=[]):
+def enviar_correos(logger,config, asunto, cuerpo_html, archivos_adjuntos=[], destinatarios=[], copia_destinatarios=[], copia_oculta_destinatarios=[]):
     """Función placeholder para el envío de correos electrónicos."""
     SERVER = config['mails']['server']
     DATABASE = config['mails']['base_datos']
@@ -124,7 +100,7 @@ def enviar_correos(config, asunto, cuerpo_html, archivos_adjuntos=[], destinatar
         conn = pyodbc.connect(f"DRIVER={{SQL SERVER}};SERVER={SERVER};DATABASE={DATABASE};Trusted_Connection=yes")
         cursor = conn.cursor()
 
-        sql_accion = "DECLARE @FECHA NVARCHAR(10) set @FECHA = CONVERT (DATE,GETDATE()) DECLARE @asunto nvarchar(max) set @asunto = ? + @FECHA DECLARE @htmltotal VARchar(MAX) set @htmltotal= ? EXEC msdb.dbo.sp_send_dbmail @profile_name='ControlContable', @recipients=?, @copy_recipients =?, @blind_copy_recipients = ?, @body = @htmltotal, @subject = @asunto, @body_format = 'HTML', @query_no_truncate = 1, @attach_query_result_as_file = 0, @file_attachments=?; SELECT 'Correo enviado exitosamente.' AS Resultado;"
+        sql_accion = "DECLARE @FECHA NVARCHAR(10) set @FECHA = CONVERT (DATE,GETDATE()) DECLARE @asunto nvarchar(max) set @asunto = ? DECLARE @htmltotal VARchar(MAX) set @htmltotal= ? EXEC msdb.dbo.sp_send_dbmail @profile_name='ControlContable', @recipients=?, @copy_recipients =?, @blind_copy_recipients = ?, @body = @htmltotal, @subject = @asunto, @body_format = 'HTML', @query_no_truncate = 1, @attach_query_result_as_file = 0, @file_attachments=?; SELECT 'Correo enviado exitosamente.' AS Resultado;"
         params = [
             asunto,
             cuerpo_html,
@@ -134,7 +110,6 @@ def enviar_correos(config, asunto, cuerpo_html, archivos_adjuntos=[], destinatar
             ';'.join(archivos_adjuntos)  # Para el quinto '?' (file_
         ]
         sql_reporte = "SELECT 'Correo enviado exitosamente.' AS Resultado;"
-        print("Ejecutando consulta para enviar correo...")
         cursor.execute(sql_accion, params)
 
         # Paso 2: Ejecutar la consulta de reporte
@@ -144,12 +119,20 @@ def enviar_correos(config, asunto, cuerpo_html, archivos_adjuntos=[], destinatar
         resultado = cursor.fetchone()
         if resultado:
             print(f"✅ Éxito: El servidor SQL reporta: {resultado[0]}")
+            logger.info(f"✅ Éxito: El servidor SQL reporta: {resultado[0]}")
         conn.commit()
     except pyodbc.Error as ex:
         sqlstate = ex.args[0]
         print(f"❌ Error al ejecutar la consulta SQL: {sqlstate}")
-        print(ex)
+        logger.error(f"❌ Error al ejecutar la consulta SQL: {sqlstate}")
+        logger.exception("Error al enviar correo desde SQL SERVER.")
     finally:
         if 'conn' in locals() and conn:
             conn.close()
             print("Conexion cerrada.")
+
+def obtener_id_formato(reporte):
+    """Obtiene el ID de Drive y el formato de carga del reporte."""
+    listado = pd.read_excel('./temp/Listado_Archivos.xlsx', sheet_name='Listado')
+    valores = listado.loc[listado['Archivo'] == reporte, ['Carpeta Drive','Formato']].iloc[0]
+    return valores['Carpeta Drive'], valores['Formato']

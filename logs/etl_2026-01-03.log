@@ -1,0 +1,342 @@
+2026-01-03 11:26:56 | INFO | __main__ | ===== INICIANDO PAQUETE: CENTROS =====
+2026-01-03 11:26:56 | INFO | src.packages.centros_etl | ===== EJECUTANDO PAQUETE: Centros =====
+2026-01-03 11:26:57 | INFO | src.packages.centros_etl | Preparando entorno de reporte para centros.
+2026-01-03 11:26:58 | INFO | src.packages.centros_etl | Leyendo datos del archivo de origen: Z:\\P044069 - Sebastian Castro\centros\CATALOGO_CENTROS_0102.csv
+2026-01-03 11:27:00 | INFO | src.packages.centros_etl | Iniciando transformación de datos de centros.
+2026-01-03 11:27:00 | INFO | src.packages.centros_etl | Leyendo archivo CENTROS CERRADOS para determinar estados de centros.
+2026-01-03 11:27:01 | ERROR | src.packages.centros_etl | Error durante la transformación de datos de centros.
+Traceback (most recent call last):
+  File "C:\Users\p044069\AppData\Local\Programs\Python\Python313\Lib\site-packages\dask\backends.py", line 143, in wrapper
+    exc = type(e)(
+        f"An error occurred while calling the {funcname(func)} "
+        f"method registered to the {self.backend} backend.\n"
+        f"Original Message: {e}"
+    )
+TypeError: function takes exactly 5 arguments (1 given)
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "Z:\P044069 - Sebastian Castro\Reportes Diarios\src\packages\centros_etl.py", line 42, in transformar_datos_centros
+    ddf_cencer = dd.read_csv(ruta_origen_centcerr, sep=';', dtype=str, usecols=['COD CERRADO', 'BAJA CONTABLE'])
+  File "C:\Users\p044069\AppData\Local\Programs\Python\Python313\Lib\site-packages\dask\backends.py", line 149, in wrapper
+    raise e
+  File "C:\Users\p044069\AppData\Local\Programs\Python\Python313\Lib\site-packages\dask\backends.py", line 140, in wrapper
+    return func(*args, **kwargs)
+  File "C:\Users\p044069\AppData\Local\Programs\Python\Python313\Lib\site-packages\dask\dataframe\io\csv.py", line 731, in read
+    return read_pandas(
+        reader,
+    ...<10 lines>...
+        **kwargs,
+    )
+  File "C:\Users\p044069\AppData\Local\Programs\Python\Python313\Lib\site-packages\dask\dataframe\io\csv.py", line 594, in read_pandas
+    head = reader(BytesIO(b_sample), nrows=sample_rows, **head_kwargs)
+  File "C:\Users\p044069\AppData\Local\Programs\Python\Python313\Lib\site-packages\pandas\io\parsers\readers.py", line 1026, in read_csv
+    return _read(filepath_or_buffer, kwds)
+  File "C:\Users\p044069\AppData\Local\Programs\Python\Python313\Lib\site-packages\pandas\io\parsers\readers.py", line 620, in _read
+    parser = TextFileReader(filepath_or_buffer, **kwds)
+  File "C:\Users\p044069\AppData\Local\Programs\Python\Python313\Lib\site-packages\pandas\io\parsers\readers.py", line 1620, in __init__
+    self._engine = self._make_engine(f, self.engine)
+                   ~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^
+  File "C:\Users\p044069\AppData\Local\Programs\Python\Python313\Lib\site-packages\pandas\io\parsers\readers.py", line 1898, in _make_engine
+    return mapping[engine](f, **self.options)
+           ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\p044069\AppData\Local\Programs\Python\Python313\Lib\site-packages\pandas\io\parsers\c_parser_wrapper.py", line 93, in __init__
+    self._reader = parsers.TextReader(src, **kwds)
+                   ~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^
+  File "parsers.pyx", line 574, in pandas._libs.parsers.TextReader.__cinit__
+  File "parsers.pyx", line 663, in pandas._libs.parsers.TextReader._get_header
+  File "parsers.pyx", line 874, in pandas._libs.parsers.TextReader._tokenize_rows
+  File "parsers.pyx", line 891, in pandas._libs.parsers.TextReader._check_tokenize_status
+  File "parsers.pyx", line 2053, in pandas._libs.parsers.raise_parser_error
+  File "<frozen codecs>", line 325, in decode
+UnicodeDecodeError: 'utf-8' codec can't decode byte 0xb0 in position 1: invalid start byte
+2026-01-03 11:27:02 | ERROR | __main__ | Error al ejecutar el paquete 'centros'
+2026-01-03 11:27:02 | INFO | __main__ | ========== RESUMEN EJECUCIÓN ==========
+2026-01-03 11:27:02 | INFO | __main__ | Tiempo total: 0.09 mins
+2026-01-03 11:27:02 | WARNING | __main__ | Paquetes con error: centros
+2026-01-03 11:30:15 | INFO | __main__ | ===== INICIANDO PAQUETE: CENTROS =====
+2026-01-03 11:30:15 | INFO | src.packages.centros_etl | ===== EJECUTANDO PAQUETE: Centros =====
+2026-01-03 11:30:16 | INFO | src.packages.centros_etl | Preparando entorno de reporte para centros.
+2026-01-03 11:30:18 | INFO | src.packages.centros_etl | Leyendo datos del archivo de origen: Z:\\P044069 - Sebastian Castro\centros\CATALOGO_CENTROS_0102.csv
+2026-01-03 11:30:20 | INFO | src.packages.centros_etl | Iniciando transformación de datos de centros.
+2026-01-03 11:30:20 | INFO | src.packages.centros_etl | Leyendo archivo CENTROS CERRADOS para determinar estados de centros.
+2026-01-03 11:30:21 | INFO | src.packages.centros_etl | Transformación de datos de centros completada.
+2026-01-03 11:30:21 | INFO | src.packages.centros_etl | Iniciando carga a SQL SERVER.
+2026-01-03 11:30:21 | INFO | src.packages.centros_etl | Limpieza de la tabla NEWCENTROS_ETLS en SQL SERVER.
+2026-01-03 11:30:21 | ERROR | src.packages.centros_etl | Error en el proceso de carga a SQL.
+Traceback (most recent call last):
+  File "C:\Users\p044069\AppData\Local\Programs\Python\Python313\Lib\site-packages\sqlalchemy\engine\base.py", line 146, in __init__
+    self._dbapi_connection = engine.raw_connection()
+                             ~~~~~~~~~~~~~~~~~~~~~^^
+  File "C:\Users\p044069\AppData\Local\Programs\Python\Python313\Lib\site-packages\sqlalchemy\engine\base.py", line 3298, in raw_connection
+    return self.pool.connect()
+           ~~~~~~~~~~~~~~~~~^^
+  File "C:\Users\p044069\AppData\Local\Programs\Python\Python313\Lib\site-packages\sqlalchemy\pool\base.py", line 449, in connect
+    return _ConnectionFairy._checkout(self)
+           ~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^
+  File "C:\Users\p044069\AppData\Local\Programs\Python\Python313\Lib\site-packages\sqlalchemy\pool\base.py", line 1264, in _checkout
+    fairy = _ConnectionRecord.checkout(pool)
+  File "C:\Users\p044069\AppData\Local\Programs\Python\Python313\Lib\site-packages\sqlalchemy\pool\base.py", line 713, in checkout
+    rec = pool._do_get()
+  File "C:\Users\p044069\AppData\Local\Programs\Python\Python313\Lib\site-packages\sqlalchemy\pool\impl.py", line 179, in _do_get
+    with util.safe_reraise():
+         ~~~~~~~~~~~~~~~~~^^
+  File "C:\Users\p044069\AppData\Local\Programs\Python\Python313\Lib\site-packages\sqlalchemy\util\langhelpers.py", line 146, in __exit__
+    raise exc_value.with_traceback(exc_tb)
+  File "C:\Users\p044069\AppData\Local\Programs\Python\Python313\Lib\site-packages\sqlalchemy\pool\impl.py", line 177, in _do_get
+    return self._create_connection()
+           ~~~~~~~~~~~~~~~~~~~~~~~^^
+  File "C:\Users\p044069\AppData\Local\Programs\Python\Python313\Lib\site-packages\sqlalchemy\pool\base.py", line 390, in _create_connection
+    return _ConnectionRecord(self)
+  File "C:\Users\p044069\AppData\Local\Programs\Python\Python313\Lib\site-packages\sqlalchemy\pool\base.py", line 675, in __init__
+    self.__connect()
+    ~~~~~~~~~~~~~~^^
+  File "C:\Users\p044069\AppData\Local\Programs\Python\Python313\Lib\site-packages\sqlalchemy\pool\base.py", line 901, in __connect
+    with util.safe_reraise():
+         ~~~~~~~~~~~~~~~~~^^
+  File "C:\Users\p044069\AppData\Local\Programs\Python\Python313\Lib\site-packages\sqlalchemy\util\langhelpers.py", line 146, in __exit__
+    raise exc_value.with_traceback(exc_tb)
+  File "C:\Users\p044069\AppData\Local\Programs\Python\Python313\Lib\site-packages\sqlalchemy\pool\base.py", line 897, in __connect
+    self.dbapi_connection = connection = pool._invoke_creator(self)
+                                         ~~~~~~~~~~~~~~~~~~~~^^^^^^
+  File "C:\Users\p044069\AppData\Local\Programs\Python\Python313\Lib\site-packages\sqlalchemy\engine\create.py", line 646, in connect
+    return dialect.connect(*cargs, **cparams)
+           ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\p044069\AppData\Local\Programs\Python\Python313\Lib\site-packages\sqlalchemy\engine\default.py", line 625, in connect
+    return self.loaded_dbapi.connect(*cargs, **cparams)  # type: ignore[no-any-return]  # NOQA: E501
+           ~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^
+pyodbc.InterfaceError: ('IM002', '[IM002] [Microsoft][Administrador de controladores ODBC] No se encuentra el nombre del origen de datos y no se especificó ningún controlador predeterminado (0) (SQLDriverConnect)')
+
+The above exception was the direct cause of the following exception:
+
+Traceback (most recent call last):
+  File "Z:\P044069 - Sebastian Castro\Reportes Diarios\src\packages\centros_etl.py", line 72, in limpiar_y_cargar_sql
+    with engine.connect() as conn:
+         ~~~~~~~~~~~~~~^^
+  File "C:\Users\p044069\AppData\Local\Programs\Python\Python313\Lib\site-packages\sqlalchemy\engine\base.py", line 3274, in connect
+    return self._connection_cls(self)
+           ~~~~~~~~~~~~~~~~~~~~^^^^^^
+  File "C:\Users\p044069\AppData\Local\Programs\Python\Python313\Lib\site-packages\sqlalchemy\engine\base.py", line 148, in __init__
+    Connection._handle_dbapi_exception_noconnection(
+    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^
+        err, dialect, engine
+        ^^^^^^^^^^^^^^^^^^^^
+    )
+    ^
+  File "C:\Users\p044069\AppData\Local\Programs\Python\Python313\Lib\site-packages\sqlalchemy\engine\base.py", line 2439, in _handle_dbapi_exception_noconnection
+    raise sqlalchemy_exception.with_traceback(exc_info[2]) from e
+  File "C:\Users\p044069\AppData\Local\Programs\Python\Python313\Lib\site-packages\sqlalchemy\engine\base.py", line 146, in __init__
+    self._dbapi_connection = engine.raw_connection()
+                             ~~~~~~~~~~~~~~~~~~~~~^^
+  File "C:\Users\p044069\AppData\Local\Programs\Python\Python313\Lib\site-packages\sqlalchemy\engine\base.py", line 3298, in raw_connection
+    return self.pool.connect()
+           ~~~~~~~~~~~~~~~~~^^
+  File "C:\Users\p044069\AppData\Local\Programs\Python\Python313\Lib\site-packages\sqlalchemy\pool\base.py", line 449, in connect
+    return _ConnectionFairy._checkout(self)
+           ~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^
+  File "C:\Users\p044069\AppData\Local\Programs\Python\Python313\Lib\site-packages\sqlalchemy\pool\base.py", line 1264, in _checkout
+    fairy = _ConnectionRecord.checkout(pool)
+  File "C:\Users\p044069\AppData\Local\Programs\Python\Python313\Lib\site-packages\sqlalchemy\pool\base.py", line 713, in checkout
+    rec = pool._do_get()
+  File "C:\Users\p044069\AppData\Local\Programs\Python\Python313\Lib\site-packages\sqlalchemy\pool\impl.py", line 179, in _do_get
+    with util.safe_reraise():
+         ~~~~~~~~~~~~~~~~~^^
+  File "C:\Users\p044069\AppData\Local\Programs\Python\Python313\Lib\site-packages\sqlalchemy\util\langhelpers.py", line 146, in __exit__
+    raise exc_value.with_traceback(exc_tb)
+  File "C:\Users\p044069\AppData\Local\Programs\Python\Python313\Lib\site-packages\sqlalchemy\pool\impl.py", line 177, in _do_get
+    return self._create_connection()
+           ~~~~~~~~~~~~~~~~~~~~~~~^^
+  File "C:\Users\p044069\AppData\Local\Programs\Python\Python313\Lib\site-packages\sqlalchemy\pool\base.py", line 390, in _create_connection
+    return _ConnectionRecord(self)
+  File "C:\Users\p044069\AppData\Local\Programs\Python\Python313\Lib\site-packages\sqlalchemy\pool\base.py", line 675, in __init__
+    self.__connect()
+    ~~~~~~~~~~~~~~^^
+  File "C:\Users\p044069\AppData\Local\Programs\Python\Python313\Lib\site-packages\sqlalchemy\pool\base.py", line 901, in __connect
+    with util.safe_reraise():
+         ~~~~~~~~~~~~~~~~~^^
+  File "C:\Users\p044069\AppData\Local\Programs\Python\Python313\Lib\site-packages\sqlalchemy\util\langhelpers.py", line 146, in __exit__
+    raise exc_value.with_traceback(exc_tb)
+  File "C:\Users\p044069\AppData\Local\Programs\Python\Python313\Lib\site-packages\sqlalchemy\pool\base.py", line 897, in __connect
+    self.dbapi_connection = connection = pool._invoke_creator(self)
+                                         ~~~~~~~~~~~~~~~~~~~~^^^^^^
+  File "C:\Users\p044069\AppData\Local\Programs\Python\Python313\Lib\site-packages\sqlalchemy\engine\create.py", line 646, in connect
+    return dialect.connect(*cargs, **cparams)
+           ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\p044069\AppData\Local\Programs\Python\Python313\Lib\site-packages\sqlalchemy\engine\default.py", line 625, in connect
+    return self.loaded_dbapi.connect(*cargs, **cparams)  # type: ignore[no-any-return]  # NOQA: E501
+           ~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^
+sqlalchemy.exc.InterfaceError: (pyodbc.InterfaceError) ('IM002', '[IM002] [Microsoft][Administrador de controladores ODBC] No se encuentra el nombre del origen de datos y no se especificó ningún controlador predeterminado (0) (SQLDriverConnect)')
+(Background on this error at: https://sqlalche.me/e/20/rvf5)
+2026-01-03 11:30:22 | ERROR | __main__ | Error al ejecutar el paquete 'centros'
+2026-01-03 11:30:22 | INFO | __main__ | ========== RESUMEN EJECUCIÓN ==========
+2026-01-03 11:30:22 | INFO | __main__ | Tiempo total: 0.12 mins
+2026-01-03 11:30:22 | WARNING | __main__ | Paquetes con error: centros
+2026-01-03 11:41:27 | INFO | __main__ | ===== INICIANDO PAQUETE: CENTROS =====
+2026-01-03 11:41:27 | INFO | src.packages.centros_etl | ===== EJECUTANDO PAQUETE: Centros =====
+2026-01-03 11:41:27 | INFO | src.packages.centros_etl | Preparando entorno de reporte para centros.
+2026-01-03 11:41:27 | INFO | src.packages.centros_etl | Leyendo datos del archivo de origen: Z:\\P044069 - Sebastian Castro\centros\CATALOGO_CENTROS_0102.csv
+2026-01-03 11:41:27 | INFO | src.packages.centros_etl | Iniciando transformación de datos de centros.
+2026-01-03 11:41:27 | INFO | src.packages.centros_etl | Leyendo archivo CENTROS CERRADOS para determinar estados de centros.
+2026-01-03 11:41:27 | INFO | src.packages.centros_etl | Transformación de datos de centros completada.
+2026-01-03 11:41:27 | INFO | src.packages.centros_etl | Iniciando carga a SQL SERVER.
+2026-01-03 11:41:28 | INFO | src.packages.centros_etl | Limpieza de la tabla NEWCENTROS_ETLS en SQL SERVER.
+2026-01-03 11:41:28 | INFO | src.packages.centros_etl | Limpieza de la tabla NEWCENTROS_ETLS completada.
+2026-01-03 11:41:32 | INFO | src.packages.centros_etl | ===== PAQUETE: Centros FINALIZADO =====
+2026-01-03 11:41:32 | INFO | __main__ | ===== PAQUETE CENTROS FINALIZADO OK =====
+2026-01-03 11:41:32 | INFO | __main__ | ========== RESUMEN EJECUCIÓN ==========
+2026-01-03 11:41:32 | INFO | __main__ | Tiempo total: 0.08 mins
+2026-01-03 11:41:32 | INFO | __main__ | Todos los paquetes se ejecutaron correctamente
+2026-01-03 11:45:08 | INFO | __main__ | ===== INICIANDO PAQUETE: CENTROS =====
+2026-01-03 11:45:08 | INFO | src.packages.centros_etl | ===== EJECUTANDO PAQUETE: Centros =====
+2026-01-03 11:45:08 | INFO | src.packages.centros_etl | Preparando entorno de reporte para centros.
+2026-01-03 11:45:08 | INFO | src.packages.centros_etl | Leyendo datos del archivo de origen: Z:\\P044069 - Sebastian Castro\centros\CATALOGO_CENTROS_0102.csv
+2026-01-03 11:45:08 | INFO | src.packages.centros_etl | Iniciando transformación de datos de centros.
+2026-01-03 11:45:08 | INFO | src.packages.centros_etl | Leyendo archivo CENTROS CERRADOS para determinar estados de centros.
+2026-01-03 11:45:09 | INFO | src.packages.centros_etl | Transformación de datos de centros completada.
+2026-01-03 11:45:09 | INFO | src.packages.centros_etl | Iniciando carga a SQL SERVER.
+2026-01-03 11:45:09 | INFO | src.packages.centros_etl | Limpieza de la tabla NEWCENTROS_ETLS en SQL SERVER.
+2026-01-03 11:45:09 | INFO | src.packages.centros_etl | Limpieza de la tabla NEWCENTROS_ETLS completada.
+2026-01-03 11:45:11 | INFO | src.packages.centros_etl | ===== PAQUETE: Centros FINALIZADO =====
+2026-01-03 11:45:11 | INFO | __main__ | ===== PAQUETE CENTROS FINALIZADO OK =====
+2026-01-03 11:45:11 | INFO | __main__ | ========== RESUMEN EJECUCIÓN ==========
+2026-01-03 11:45:11 | INFO | __main__ | Tiempo total: 0.06 mins
+2026-01-03 11:45:11 | INFO | __main__ | Todos los paquetes se ejecutaron correctamente
+2026-01-03 11:47:56 | INFO | __main__ | ===== INICIANDO PAQUETE: CENTROS =====
+2026-01-03 11:47:56 | INFO | src.packages.centros_etl | ===== EJECUTANDO PAQUETE: Centros =====
+2026-01-03 11:47:56 | INFO | src.packages.centros_etl | Preparando entorno de reporte para centros.
+2026-01-03 11:47:56 | INFO | src.packages.centros_etl | Leyendo datos del archivo de origen: Z:\\P044069 - Sebastian Castro\centros\CATALOGO_CENTROS_0102.csv
+2026-01-03 11:47:56 | INFO | src.packages.centros_etl | Iniciando transformación de datos de centros.
+2026-01-03 11:47:56 | INFO | src.packages.centros_etl | Leyendo archivo CENTROS CERRADOS para determinar estados de centros.
+2026-01-03 11:47:57 | INFO | src.packages.centros_etl | Transformación de datos de centros completada.
+2026-01-03 11:47:57 | INFO | src.packages.centros_etl | Iniciando carga a SQL SERVER.
+2026-01-03 11:47:57 | INFO | src.packages.centros_etl | Limpieza de la tabla NEWCENTROS_ETLS en SQL SERVER.
+2026-01-03 11:47:57 | INFO | src.packages.centros_etl | Limpieza de la tabla NEWCENTROS_ETLS completada.
+2026-01-03 11:47:59 | INFO | src.packages.centros_etl | ===== PAQUETE: Centros FINALIZADO =====
+2026-01-03 11:47:59 | INFO | __main__ | ===== PAQUETE CENTROS FINALIZADO OK =====
+2026-01-03 11:47:59 | INFO | __main__ | ========== RESUMEN EJECUCIÓN ==========
+2026-01-03 11:47:59 | INFO | __main__ | Tiempo total: 0.05 mins
+2026-01-03 11:47:59 | INFO | __main__ | Todos los paquetes se ejecutaron correctamente
+2026-01-03 17:44:07 | INFO | __main__ | ===== INICIANDO PAQUETE: CENTROS =====
+2026-01-03 17:44:07 | INFO | src.packages.centros_etl | ===== EJECUTANDO PAQUETE: Centros =====
+2026-01-03 17:44:07 | INFO | src.packages.centros_etl | Preparando entorno de reporte para centros.
+2026-01-03 17:44:08 | INFO | src.packages.centros_etl | Leyendo datos del archivo de origen: Z:\\P044069 - Sebastian Castro\centros\CATALOGO_CENTROS_0102.csv
+2026-01-03 17:44:09 | INFO | src.packages.centros_etl | Iniciando transformación de datos de centros.
+2026-01-03 17:44:09 | INFO | src.packages.centros_etl | Leyendo archivo CENTROS CERRADOS para determinar estados de centros.
+2026-01-03 17:44:11 | INFO | src.packages.centros_etl | Transformación de datos de centros completada.
+2026-01-03 17:44:11 | INFO | src.packages.centros_etl | Iniciando carga a SQL SERVER.
+2026-01-03 17:44:11 | INFO | src.packages.centros_etl | Limpieza de la tabla NEWCENTROS_ETLS en SQL SERVER.
+2026-01-03 17:44:18 | INFO | src.packages.centros_etl | Limpieza de la tabla NEWCENTROS_ETLS completada.
+2026-01-03 17:44:20 | INFO | src.packages.centros_etl | ===== PAQUETE: Centros FINALIZADO =====
+2026-01-03 17:44:20 | INFO | __main__ | ===== PAQUETE CENTROS FINALIZADO OK =====
+2026-01-03 17:44:20 | INFO | __main__ | ===== INICIANDO PAQUETE: PLAN_CUENTAS =====
+2026-01-03 17:44:20 | INFO | src.packages.plan_cuentas_etl | ===== EJECUTANDO PAQUETE: Plan de Cuentas =====
+2026-01-03 17:44:20 | INFO | src.packages.plan_cuentas_etl | Preparando entorno de reporte para Plan de Cuentas.
+2026-01-03 17:44:23 | INFO | src.packages.plan_cuentas_etl | Leyendo datos del archivo de origen: X:\PLANCTAS.txt
+2026-01-03 17:44:23 | INFO | src.packages.plan_cuentas_etl | Iniciando transformación de datos de plan de cuentas.
+2026-01-03 17:44:23 | INFO | src.packages.plan_cuentas_etl | Transformación de datos de plan de cuentas completada.
+2026-01-03 17:44:25 | INFO | src.packages.plan_cuentas_etl | Generando reporte final en Excel para Plan de Cuentas.
+2026-01-03 17:45:01 | INFO | src.packages.plan_cuentas_etl | ===== PAQUETE: Plan de Cuentas FINALIZADO =====
+2026-01-03 17:45:01 | INFO | __main__ | ===== PAQUETE PLAN_CUENTAS FINALIZADO OK =====
+2026-01-03 17:45:01 | INFO | __main__ | ===== INICIANDO PAQUETE: QH80 =====
+2026-01-03 17:45:01 | INFO | src.packages.qh80_etl | ===== EJECUTANDO PAQUETE: QH80 =====
+2026-01-03 17:45:01 | INFO | src.packages.qh80_etl | Preparando entorno de reporte para QH80.
+2026-01-03 17:45:02 | INFO | src.packages.qh80_etl | Leyendo datos del archivo de origen: X:\DETCTA_INV_0102.txt
+2026-01-03 17:45:02 | INFO | src.packages.qh80_etl | Iniciando transformación de datos de qh80.
+2026-01-03 17:45:02 | INFO | src.packages.qh80_etl | Transformación de datos de qh80 completada.
+2026-01-03 17:45:03 | INFO | src.packages.qh80_etl | Generando reporte final en Excel para QH80.
+2026-01-03 17:45:10 | INFO | src.packages.qh80_etl | ===== PAQUETE: QH80 FINALIZADO =====
+2026-01-03 17:45:10 | INFO | __main__ | ===== PAQUETE QH80 FINALIZADO OK =====
+2026-01-03 17:45:10 | INFO | __main__ | ===== INICIANDO PAQUETE: MOVSUS =====
+2026-01-03 17:45:10 | INFO | src.packages.movsuspenso_etl | ===== EJECUTANDO PAQUETE: MovSuspensos =====
+2026-01-03 17:45:10 | INFO | src.packages.movsuspenso_etl | Preparando entorno de reporte para Mov Suspensos.
+2026-01-03 17:45:10 | INFO | src.packages.movsuspenso_etl | Leyendo datos del archivo de origen: X:\MOVSUSPENSO260102.txt
+2026-01-03 17:45:10 | INFO | src.packages.movsuspenso_etl | Iniciando transformación de datos de Mov Suspensos.
+2026-01-03 17:45:11 | INFO | src.packages.movsuspenso_etl | Generando reporte final en Excel para Mov Suspensos.
+2026-01-03 17:45:20 | INFO | src.packages.movsuspenso_etl | ===== PAQUETE: Mov Suspensos FINALIZADO =====
+2026-01-03 17:45:20 | INFO | __main__ | ===== PAQUETE MOVSUS FINALIZADO OK =====
+2026-01-03 17:45:20 | INFO | __main__ | ===== INICIANDO PAQUETE: SCR =====
+2026-01-03 17:45:20 | INFO | src.packages.scr_etl | ===== EJECUTANDO PAQUETE: S-C-R =====
+2026-01-03 17:45:20 | INFO | src.packages.scr_etl | Preparando entorno de reporte para S-C-R.
+2026-01-03 17:45:20 | INFO | src.packages.scr_etl | Leyendo datos del archivo de origen: X:\S-260102.txt
+2026-01-03 17:45:20 | INFO | src.packages.scr_etl | Leyendo datos del archivo de origen: X:\MOVSUSPENSO260102.txt
+2026-01-03 17:45:21 | INFO | src.packages.scr_etl | Iniciando transformación de datos de suspensos.
+2026-01-03 17:45:28 | INFO | src.packages.scr_etl | Transformación de datos de suspensos completada.
+2026-01-03 17:45:54 | INFO | src.packages.scr_etl | Generando reporte final en Excel para Suspensos y Mov Suspensos.
+2026-01-03 17:46:07 | INFO | src.packages.scr_etl | Leyendo datos del archivo de origen: X:\C-260102.txt
+2026-01-03 17:46:07 | INFO | src.packages.scr_etl | Iniciando transformación de datos de compensaciones.
+2026-01-03 17:46:15 | INFO | src.packages.scr_etl | Transformación de datos de compensaciones completada.
+2026-01-03 17:46:24 | INFO | src.packages.scr_etl | Generando reporte final en Excel para Compensaciones.
+2026-01-03 17:46:30 | INFO | src.packages.scr_etl | Leyendo datos del archivo de origen: X:\R-260102.txt
+2026-01-03 17:46:31 | INFO | src.packages.scr_etl | Leyendo datos del archivo de origen: X:\RISTRAS_0102.txt
+2026-01-03 17:46:31 | INFO | src.packages.scr_etl | Iniciando transformación de datos de rechazos.
+2026-01-03 17:46:42 | INFO | src.packages.scr_etl | Transformación de datos de rechazos completada.
+2026-01-03 17:47:04 | INFO | src.packages.scr_etl | Generando reporte final en Excel para Rechazos.
+2026-01-03 17:47:13 | INFO | src.packages.scr_etl | ===== PAQUETE: S-C-R FINALIZADO =====
+2026-01-03 17:47:13 | INFO | __main__ | ===== PAQUETE SCR FINALIZADO OK =====
+2026-01-03 17:47:13 | INFO | __main__ | ===== INICIANDO PAQUETE: SALCTAMN =====
+2026-01-03 17:47:13 | INFO | src.packages.saldosctamn_etl | ===== EJECUTANDO PAQUETE: Saldos Diarios x CTA MN =====
+2026-01-03 17:47:13 | INFO | src.packages.saldosctamn_etl | Leyendo datos del archivo de origen: X:\SALDIAMN.txt
+2026-01-03 17:47:13 | INFO | src.packages.saldosctamn_etl | Iniciando obtención de fechas.
+2026-01-03 17:47:15 | INFO | src.packages.saldosctamn_etl | Preparando entorno de reporte para Saldos Diarios x CTA MN para la fecha 31/12/2025.
+2026-01-03 17:47:15 | INFO | src.packages.saldosctamn_etl | Iniciando transformación de datos de saldos diarios x cta mn.
+2026-01-03 17:47:16 | INFO | src.packages.saldosctamn_etl | Transformación de datos de saldos diarios x cta mn completada.
+2026-01-03 17:47:18 | INFO | src.packages.saldosctamn_etl | Generando reporte final en Excel para Saldos Diarios x CTA MN para la fecha 31/12/2025.
+2026-01-03 17:47:30 | INFO | src.packages.saldosctamn_etl | Preparando entorno de reporte para Saldos Diarios x CTA MN para la fecha 02/01/2026.
+2026-01-03 17:47:30 | INFO | src.packages.saldosctamn_etl | Iniciando transformación de datos de saldos diarios x cta mn.
+2026-01-03 17:47:30 | INFO | src.packages.saldosctamn_etl | Transformación de datos de saldos diarios x cta mn completada.
+2026-01-03 17:47:34 | INFO | src.packages.saldosctamn_etl | Generando reporte final en Excel para Saldos Diarios x CTA MN para la fecha 02/01/2026.
+2026-01-03 17:47:54 | INFO | src.packages.saldosctamn_etl | Generando archivo de respaldo.
+2026-01-03 17:47:55 | INFO | src.packages.saldosctamn_etl | ===== PAQUETE: Saldos Diarios x CTA MN FINALIZADO =====
+2026-01-03 17:47:55 | INFO | __main__ | ===== PAQUETE SALCTAMN FINALIZADO OK =====
+2026-01-03 17:47:55 | INFO | __main__ | ===== INICIANDO PAQUETE: SALCTAME =====
+2026-01-03 17:47:55 | INFO | src.packages.saldosctame_etl | ===== EJECUTANDO PAQUETE: Saldos Diarios x CTA ME =====
+2026-01-03 17:47:55 | INFO | src.packages.saldosctame_etl | Leyendo datos del archivo de origen: X:\SALDIAME.txt
+2026-01-03 17:47:55 | INFO | src.packages.saldosctame_etl | Iniciando obtención de fechas.
+2026-01-03 17:47:56 | INFO | src.packages.saldosctame_etl | Preparando entorno de reporte para Saldos Diarios x CTA ME para la fecha 31/12/2025.
+2026-01-03 17:47:56 | INFO | src.packages.saldosctame_etl | Iniciando transformación de datos de saldos diarios x cta me.
+2026-01-03 17:47:57 | INFO | src.packages.saldosctame_etl | Transformación de datos de saldos diarios x cta me completada.
+2026-01-03 17:47:59 | INFO | src.packages.saldosctame_etl | Generando reporte final en Excel para Saldos Diarios x CTA ME para la fecha 31/12/2025.
+2026-01-03 17:48:08 | INFO | src.packages.saldosctame_etl | Preparando entorno de reporte para Saldos Diarios x CTA ME para la fecha 02/01/2026.
+2026-01-03 17:48:08 | INFO | src.packages.saldosctame_etl | Iniciando transformación de datos de saldos diarios x cta me.
+2026-01-03 17:48:09 | INFO | src.packages.saldosctame_etl | Transformación de datos de saldos diarios x cta me completada.
+2026-01-03 17:48:11 | INFO | src.packages.saldosctame_etl | Generando reporte final en Excel para Saldos Diarios x CTA ME para la fecha 02/01/2026.
+2026-01-03 17:48:19 | INFO | src.packages.saldosctame_etl | ===== PAQUETE: Saldos Diarios x CTA ME FINALIZADO =====
+2026-01-03 17:48:19 | INFO | __main__ | ===== PAQUETE SALCTAME FINALIZADO OK =====
+2026-01-03 17:48:19 | INFO | __main__ | ===== INICIANDO PAQUETE: SALOFCMN =====
+2026-01-03 17:48:19 | INFO | src.packages.saldosofcmn_etl | ===== EJECUTANDO PAQUETE: Saldos Diarios x OFC MN =====
+2026-01-03 17:48:19 | INFO | src.packages.saldosofcmn_etl | Leyendo datos del archivo de origen: X:\SALDIAMN_CTA.txt
+2026-01-03 17:48:19 | INFO | src.packages.saldosofcmn_etl | Iniciando obtención de fechas.
+2026-01-03 17:48:46 | INFO | src.packages.saldosofcmn_etl | Preparando entorno de reporte para Saldos Diarios x OFC MN para la fecha 02/01/2026.
+2026-01-03 17:48:47 | INFO | src.packages.saldosofcmn_etl | Iniciando transformación de datos de saldos diarios x ofc mn.
+2026-01-03 17:48:47 | INFO | src.packages.saldosofcmn_etl | Transformación de datos de saldos diarios x ofc mn completada.
+2026-01-03 17:48:47 | INFO | src.packages.saldosofcmn_etl | Generando archivo CSV para correo de Saldos Diarios x OFC MN para la fecha 02/01/2026.
+2026-01-03 17:51:30 | INFO | src.packages.saldosofcmn_etl | Generando reporte final en Excel para Saldos Diarios x OFC MN para la fecha 02/01/2026.
+2026-01-03 17:53:31 | INFO | src.packages.saldosofcmn_etl | Preparando entorno de reporte para Saldos Diarios x OFC MN para la fecha 31/12/2025.
+2026-01-03 17:53:31 | INFO | src.packages.saldosofcmn_etl | Iniciando transformación de datos de saldos diarios x ofc mn.
+2026-01-03 17:53:32 | INFO | src.packages.saldosofcmn_etl | Transformación de datos de saldos diarios x ofc mn completada.
+2026-01-03 17:55:08 | INFO | src.packages.saldosofcmn_etl | Generando reporte final en Excel para Saldos Diarios x OFC MN para la fecha 31/12/2025.
+2026-01-03 17:56:59 | INFO | src.packages.saldosofcmn_etl | ===== PAQUETE: Saldos Diarios x OFC MN FINALIZADO =====
+2026-01-03 17:56:59 | INFO | __main__ | ===== PAQUETE SALOFCMN FINALIZADO OK =====
+2026-01-03 17:56:59 | INFO | __main__ | ===== INICIANDO PAQUETE: SALOFCME =====
+2026-01-03 17:56:59 | INFO | src.packages.saldosofcme_etl | ===== EJECUTANDO PAQUETE: Saldos Diarios x OFC ME =====
+2026-01-03 17:56:59 | INFO | src.packages.saldosofcme_etl | Leyendo datos del archivo de origen: X:\SALDIAME_CTA.txt
+2026-01-03 17:57:00 | INFO | src.packages.saldosofcme_etl | Iniciando obtención de fechas.
+2026-01-03 17:57:05 | INFO | src.packages.saldosofcme_etl | Preparando entorno de reporte para Saldos Diarios x CTA ME para la fecha 31/12/2025.
+2026-01-03 17:57:06 | INFO | src.packages.saldosofcme_etl | Iniciando transformación de datos de saldos diarios x ofc me.
+2026-01-03 17:57:06 | INFO | src.packages.saldosofcme_etl | Transformación de datos de saldos diarios x ofc me completada.
+2026-01-03 17:57:14 | INFO | src.packages.saldosofcme_etl | Generando reporte final en Excel para Saldos Diarios x CTA ME para la fecha 31/12/2025.
+2026-01-03 17:57:38 | INFO | src.packages.saldosofcme_etl | Preparando entorno de reporte para Saldos Diarios x CTA ME para la fecha 02/01/2026.
+2026-01-03 17:57:38 | INFO | src.packages.saldosofcme_etl | Iniciando transformación de datos de saldos diarios x ofc me.
+2026-01-03 17:57:39 | INFO | src.packages.saldosofcme_etl | Transformación de datos de saldos diarios x ofc me completada.
+2026-01-03 17:57:45 | INFO | src.packages.saldosofcme_etl | Generando reporte final en Excel para Saldos Diarios x CTA ME para la fecha 02/01/2026.
+2026-01-03 17:58:07 | INFO | src.packages.saldosofcme_etl | Enviando correo con los archivos adjuntos.
+2026-01-03 17:58:07 | INFO | src.packages.saldosofcme_etl | Preparando data de saldos diarios x ofc me.
+2026-01-03 17:58:35 | INFO | src.packages.saldosofcme_etl | Data lista de saldos diarios x ofc me.
+2026-01-03 17:58:46 | INFO | src.packages.saldosofcme_etl | ✅ Archivo 'Q:\SALDIAME X_OFC 02012026.xlsx' eliminado con éxito.
+2026-01-03 17:58:46 | INFO | src.packages.saldosofcme_etl | ✅ Archivo 'Q:\SALDIAMN X_OFC 02012026.xlsx' eliminado con éxito.
+2026-01-03 17:58:46 | INFO | src.packages.saldosofcme_etl | ===== PAQUETE: Saldos Diarios x OFC ME FINALIZADO =====
+2026-01-03 17:58:46 | INFO | __main__ | ===== PAQUETE SALOFCME FINALIZADO OK =====
+2026-01-03 17:58:46 | INFO | __main__ | ========== RESUMEN EJECUCIÓN ==========
+2026-01-03 17:58:46 | INFO | __main__ | Tiempo total: 14.64 mins
+2026-01-03 17:58:46 | INFO | __main__ | Todos los paquetes se ejecutaron correctamente

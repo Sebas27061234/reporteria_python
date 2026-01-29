@@ -1,0 +1,166 @@
+2026-01-13 07:45:01 | INFO | __main__ | ===== INICIANDO PAQUETE: CENTROS =====
+2026-01-13 07:45:01 | INFO | src.packages.centros_etl | ===== EJECUTANDO PAQUETE: Centros =====
+2026-01-13 07:45:01 | WARNING | src.packages.centros_etl | El archivo 'CATALOGO_CENTROS_0112.csv' está vacío o no existe. Saltando proceso.
+2026-01-13 07:45:01 | INFO | __main__ | ===== PAQUETE CENTROS FINALIZADO OK =====
+2026-01-13 07:45:01 | INFO | __main__ | ===== INICIANDO PAQUETE: PLAN_CUENTAS =====
+2026-01-13 07:45:01 | INFO | src.packages.plan_cuentas_etl | ===== EJECUTANDO PAQUETE: Plan de Cuentas =====
+2026-01-13 07:45:01 | WARNING | src.packages.plan_cuentas_etl | El archivo 'PLANCTAS.txt' está vacío o no existe. Saltando proceso.
+2026-01-13 07:45:01 | INFO | __main__ | ===== PAQUETE PLAN_CUENTAS FINALIZADO OK =====
+2026-01-13 07:45:01 | INFO | __main__ | ===== INICIANDO PAQUETE: QH80 =====
+2026-01-13 07:45:01 | INFO | src.packages.qh80_etl | ===== EJECUTANDO PAQUETE: QH80 =====
+2026-01-13 07:45:01 | INFO | src.packages.qh80_etl | Preparando entorno de reporte para QH80.
+2026-01-13 07:45:01 | INFO | src.packages.qh80_etl | Plantilla copiada a destino: Z:\\ETLS\COMPLEMENTARIOS\TABLAS ADICIONALES\QH80-V.xlsx
+2026-01-13 07:45:01 | INFO | src.packages.qh80_etl | Leyendo datos del archivo de origen: X:\DETCTA_INV_0112.txt
+2026-01-13 07:45:02 | INFO | src.packages.qh80_etl | Iniciando transformación de datos de qh80.
+2026-01-13 07:45:03 | INFO | src.packages.qh80_etl | Transformación de datos de qh80 completada.
+2026-01-13 07:45:04 | INFO | src.packages.qh80_etl | Generando reporte final en Excel para QH80.
+2026-01-13 07:45:10 | INFO | src.packages.qh80_etl | ===== PAQUETE: QH80 FINALIZADO =====
+2026-01-13 07:45:10 | INFO | __main__ | ===== PAQUETE QH80 FINALIZADO OK =====
+2026-01-13 07:45:10 | INFO | __main__ | ===== INICIANDO PAQUETE: MOVSUS =====
+2026-01-13 07:45:10 | INFO | src.packages.movsuspenso_etl | ===== EJECUTANDO PAQUETE: MovSuspensos =====
+2026-01-13 07:45:10 | INFO | src.packages.movsuspenso_etl | Preparando entorno de reporte para Mov Suspensos.
+2026-01-13 07:45:10 | INFO | src.packages.movsuspenso_etl | Plantilla copiada a destino: O:\\Control Contable\Mov Susp\2026\01\MOVSUSPENSO_1201.xlsx
+2026-01-13 07:45:10 | INFO | src.packages.movsuspenso_etl | Leyendo datos del archivo de origen: X:\MOVSUSPENSO260112.txt
+2026-01-13 07:45:10 | INFO | src.packages.movsuspenso_etl | Iniciando transformación de datos de Mov Suspensos.
+2026-01-13 07:45:11 | INFO | src.packages.movsuspenso_etl | Generando reporte final en Excel para Mov Suspensos.
+2026-01-13 07:45:15 | INFO | src.packages.movsuspenso_etl | ===== PAQUETE: Mov Suspensos FINALIZADO =====
+2026-01-13 07:45:15 | INFO | __main__ | ===== PAQUETE MOVSUS FINALIZADO OK =====
+2026-01-13 07:45:15 | INFO | __main__ | ===== INICIANDO PAQUETE: SCR =====
+2026-01-13 07:45:15 | INFO | src.packages.scr_etl | ===== EJECUTANDO PAQUETE: S-C-R =====
+2026-01-13 07:45:15 | INFO | src.packages.scr_etl | Preparando entorno de reporte para S-C-R.
+2026-01-13 07:45:15 | INFO | src.packages.scr_etl | Plantilla copiada a destino: O:\\Control Contable\S-C-R\2026\01\SCR_12012026_CONTRATOS.xlsx
+2026-01-13 07:45:15 | INFO | src.packages.scr_etl | Leyendo datos del archivo de origen: X:\S-260112.txt
+2026-01-13 07:45:16 | INFO | src.packages.scr_etl | Leyendo datos del archivo de origen: X:\MOVSUSPENSO260112.txt
+2026-01-13 07:45:16 | INFO | src.packages.scr_etl | Iniciando transformación de datos de suspensos.
+2026-01-13 07:45:19 | INFO | src.packages.scr_etl | Transformación de datos de suspensos completada.
+2026-01-13 07:45:32 | INFO | src.packages.scr_etl | Generando reporte final en Excel para Suspensos y Mov Suspensos.
+2026-01-13 07:45:37 | INFO | src.packages.scr_etl | Leyendo datos del archivo de origen: X:\C-260112.txt
+2026-01-13 07:45:37 | INFO | src.packages.scr_etl | Iniciando transformación de datos de compensaciones.
+2026-01-13 07:45:40 | INFO | src.packages.scr_etl | Transformación de datos de compensaciones completada.
+2026-01-13 07:45:46 | INFO | src.packages.scr_etl | Generando reporte final en Excel para Compensaciones.
+2026-01-13 07:45:48 | INFO | src.packages.scr_etl | Leyendo datos del archivo de origen: X:\R-260112.txt
+2026-01-13 07:45:50 | INFO | src.packages.scr_etl | Leyendo datos del archivo de origen: X:\RISTRAS_0112.txt
+2026-01-13 07:45:50 | INFO | src.packages.scr_etl | Iniciando transformación de datos de rechazos.
+2026-01-13 07:45:54 | INFO | src.packages.scr_etl | Transformación de datos de rechazos completada.
+2026-01-13 07:46:13 | INFO | src.packages.scr_etl | Generando reporte final en Excel para Rechazos.
+2026-01-13 07:47:04 | INFO | src.packages.scr_etl | Archivo "SCR_12012026_CONTRATOS.xlsx" subido completamente.
+2026-01-13 07:47:09 | INFO | src.packages.scr_etl | ===== PAQUETE: S-C-R FINALIZADO =====
+2026-01-13 07:47:09 | INFO | __main__ | ===== PAQUETE SCR FINALIZADO OK =====
+2026-01-13 07:47:09 | INFO | __main__ | ===== INICIANDO PAQUETE: SALCTAMN =====
+2026-01-13 07:47:09 | INFO | src.packages.saldosctamn_etl | ===== EJECUTANDO PAQUETE: Saldos Diarios x CTA MN =====
+2026-01-13 07:47:09 | INFO | src.packages.saldosctamn_etl | Leyendo datos del archivo de origen: X:\SALDIAMN.txt
+2026-01-13 07:47:09 | INFO | src.packages.saldosctamn_etl | Iniciando obtención de fechas.
+2026-01-13 07:47:11 | INFO | src.packages.saldosctamn_etl | Preparando entorno de reporte para Saldos Diarios x CTA MN para la fecha 31/12/2025.
+2026-01-13 07:47:11 | INFO | src.packages.saldosctamn_etl | Plantilla copiada a destino: O:\\Control Contable\Saldos Contables\2025\12\SALDO DIARIO MN 311225 AL 120126 1HAQL191.xlsx
+2026-01-13 07:47:11 | INFO | src.packages.saldosctamn_etl | Iniciando transformación de datos de saldos diarios x cta mn.
+2026-01-13 07:47:12 | INFO | src.packages.saldosctamn_etl | Transformación de datos de saldos diarios x cta mn completada.
+2026-01-13 07:47:16 | INFO | src.packages.saldosctamn_etl | Generando reporte final en Excel para Saldos Diarios x CTA MN para la fecha 31/12/2025.
+2026-01-13 07:48:10 | INFO | src.packages.saldosctamn_etl | Archivo "SALDO DIARIO MN 311225 AL 120126 1HAQL191.xlsx" subido completamente.
+2026-01-13 07:48:13 | INFO | src.packages.saldosctamn_etl | Preparando entorno de reporte para Saldos Diarios x CTA MN para la fecha 12/01/2026.
+2026-01-13 07:48:13 | INFO | src.packages.saldosctamn_etl | Plantilla copiada a destino: O:\\Control Contable\Saldos Contables\2026\01\SALDO DIARIO MN 120126 1HAQL191.xlsx
+2026-01-13 07:48:13 | INFO | src.packages.saldosctamn_etl | Iniciando transformación de datos de saldos diarios x cta mn.
+2026-01-13 07:48:14 | INFO | src.packages.saldosctamn_etl | Transformación de datos de saldos diarios x cta mn completada.
+2026-01-13 07:48:19 | INFO | src.packages.saldosctamn_etl | Generando reporte final en Excel para Saldos Diarios x CTA MN para la fecha 12/01/2026.
+2026-01-13 07:49:16 | INFO | src.packages.saldosctamn_etl | Archivo "SALDO DIARIO MN 120126 1HAQL191.xlsx" subido completamente.
+2026-01-13 07:49:18 | INFO | src.packages.saldosctamn_etl | Generando archivo de respaldo.
+2026-01-13 07:49:23 | INFO | src.packages.saldosctamn_etl | ===== PAQUETE: Saldos Diarios x CTA MN FINALIZADO =====
+2026-01-13 07:49:23 | INFO | __main__ | ===== PAQUETE SALCTAMN FINALIZADO OK =====
+2026-01-13 07:49:23 | INFO | __main__ | ===== INICIANDO PAQUETE: SALCTAME =====
+2026-01-13 07:49:23 | INFO | src.packages.saldosctame_etl | ===== EJECUTANDO PAQUETE: Saldos Diarios x CTA ME =====
+2026-01-13 07:49:23 | INFO | src.packages.saldosctame_etl | Leyendo datos del archivo de origen: X:\SALDIAME.txt
+2026-01-13 07:49:24 | INFO | src.packages.saldosctame_etl | Iniciando obtención de fechas.
+2026-01-13 07:49:25 | INFO | src.packages.saldosctame_etl | Preparando entorno de reporte para Saldos Diarios x CTA ME para la fecha 12/01/2026.
+2026-01-13 07:49:25 | INFO | src.packages.saldosctame_etl | Plantilla copiada a destino: O:\\Control Contable\Saldos Contables\2026\01\SALDO DIARIO ME 120126 1HAQL192.xlsx
+2026-01-13 07:49:25 | INFO | src.packages.saldosctame_etl | Iniciando transformación de datos de saldos diarios x cta me.
+2026-01-13 07:49:26 | INFO | src.packages.saldosctame_etl | Transformación de datos de saldos diarios x cta me completada.
+2026-01-13 07:49:29 | INFO | src.packages.saldosctame_etl | Generando reporte final en Excel para Saldos Diarios x CTA ME para la fecha 12/01/2026.
+2026-01-13 07:50:09 | INFO | src.packages.saldosctame_etl | Archivo "SALDO DIARIO ME 120126 1HAQL192.xlsx" subido completamente.
+2026-01-13 07:50:12 | INFO | src.packages.saldosctame_etl | Preparando entorno de reporte para Saldos Diarios x CTA ME para la fecha 31/12/2025.
+2026-01-13 07:50:12 | INFO | src.packages.saldosctame_etl | Plantilla copiada a destino: O:\\Control Contable\Saldos Contables\2025\12\SALDO DIARIO ME 311225 AL 120126 1HAQL192.xlsx
+2026-01-13 07:50:12 | INFO | src.packages.saldosctame_etl | Iniciando transformación de datos de saldos diarios x cta me.
+2026-01-13 07:50:12 | INFO | src.packages.saldosctame_etl | Transformación de datos de saldos diarios x cta me completada.
+2026-01-13 07:50:16 | INFO | src.packages.saldosctame_etl | Generando reporte final en Excel para Saldos Diarios x CTA ME para la fecha 31/12/2025.
+2026-01-13 07:51:01 | INFO | src.packages.saldosctame_etl | Archivo "SALDO DIARIO ME 311225 AL 120126 1HAQL192.xlsx" subido completamente.
+2026-01-13 07:51:04 | INFO | src.packages.saldosctame_etl | ===== PAQUETE: Saldos Diarios x CTA ME FINALIZADO =====
+2026-01-13 07:51:04 | INFO | __main__ | ===== PAQUETE SALCTAME FINALIZADO OK =====
+2026-01-13 07:51:04 | INFO | __main__ | ===== INICIANDO PAQUETE: SALOFCMN =====
+2026-01-13 07:51:04 | INFO | src.packages.saldosofcmn_etl | ===== EJECUTANDO PAQUETE: Saldos Diarios x OFC MN =====
+2026-01-13 07:51:04 | INFO | src.packages.saldosofcmn_etl | Leyendo datos del archivo de origen: X:\SALDIAMN_CTA.txt
+2026-01-13 07:51:04 | INFO | src.packages.saldosofcmn_etl | Iniciando obtención de fechas.
+2026-01-13 07:52:27 | INFO | src.packages.saldosofcmn_etl | Preparando entorno de reporte para Saldos Diarios x OFC MN para la fecha 31/12/2025.
+2026-01-13 07:52:27 | INFO | src.packages.saldosofcmn_etl | Plantilla copiada a destino: O:\\Control Contable\Saldos Contables\2025\12\SALDIAMN X_OFC 31122025 AL 12012026.xlsx
+2026-01-13 07:52:27 | INFO | src.packages.saldosofcmn_etl | Iniciando transformación de datos de saldos diarios x ofc mn.
+2026-01-13 07:52:28 | INFO | src.packages.saldosofcmn_etl | Transformación de datos de saldos diarios x ofc mn completada.
+2026-01-13 07:57:04 | INFO | src.packages.saldosofcmn_etl | Generando reporte final en Excel para Saldos Diarios x OFC MN para la fecha 31/12/2025.
+2026-01-13 08:07:25 | INFO | src.packages.saldosofcmn_etl | Archivo "SALDIAMN X_OFC 31122025 AL 12012026.xlsx" subido completamente.
+2026-01-13 08:07:27 | INFO | src.packages.saldosofcmn_etl | Preparando entorno de reporte para Saldos Diarios x OFC MN para la fecha 12/01/2026.
+2026-01-13 08:07:28 | INFO | src.packages.saldosofcmn_etl | Plantilla copiada a destino: O:\\Control Contable\Saldos Contables\2026\01\SALDIAMN X_OFC 12012026.xlsx
+2026-01-13 08:07:28 | INFO | src.packages.saldosofcmn_etl | Iniciando transformación de datos de saldos diarios x ofc mn.
+2026-01-13 08:07:29 | INFO | src.packages.saldosofcmn_etl | Transformación de datos de saldos diarios x ofc mn completada.
+2026-01-13 08:07:29 | INFO | src.packages.saldosofcmn_etl | Generando archivo CSV para correo de Saldos Diarios x OFC MN para la fecha 12/01/2026.
+2026-01-13 08:10:57 | INFO | src.packages.saldosofcmn_etl | Generando reporte final en Excel para Saldos Diarios x OFC MN para la fecha 12/01/2026.
+2026-01-13 08:19:09 | INFO | src.packages.saldosofcmn_etl | Archivo "SALDIAMN X_OFC 12012026.xlsx" subido completamente.
+2026-01-13 08:19:11 | INFO | src.packages.saldosofcmn_etl | ===== PAQUETE: Saldos Diarios x OFC MN FINALIZADO =====
+2026-01-13 08:19:11 | INFO | __main__ | ===== PAQUETE SALOFCMN FINALIZADO OK =====
+2026-01-13 08:19:11 | INFO | __main__ | ===== INICIANDO PAQUETE: SALOFCME =====
+2026-01-13 08:19:11 | INFO | src.packages.saldosofcme_etl | ===== EJECUTANDO PAQUETE: Saldos Diarios x OFC ME =====
+2026-01-13 08:19:12 | INFO | src.packages.saldosofcme_etl | Leyendo datos del archivo de origen: X:\SALDIAME_CTA.txt
+2026-01-13 08:19:13 | INFO | src.packages.saldosofcme_etl | Iniciando obtención de fechas.
+2026-01-13 08:19:25 | INFO | src.packages.saldosofcme_etl | Preparando entorno de reporte para Saldos Diarios x CTA ME para la fecha 31/12/2025.
+2026-01-13 08:19:25 | INFO | src.packages.saldosofcme_etl | Plantilla copiada a destino: O:\\Control Contable\Saldos Contables\2025\12\SALDIAME X_OFC 31122025 AL 12012026.xlsx
+2026-01-13 08:19:25 | INFO | src.packages.saldosofcme_etl | Iniciando transformación de datos de saldos diarios x ofc me.
+2026-01-13 08:19:27 | INFO | src.packages.saldosofcme_etl | Transformación de datos de saldos diarios x ofc me completada.
+2026-01-13 08:19:31 | INFO | src.packages.saldosofcme_etl | Generando reporte final en Excel para Saldos Diarios x CTA ME para la fecha 31/12/2025.
+2026-01-13 08:21:18 | INFO | src.packages.saldosofcme_etl | Archivo "SALDIAME X_OFC 31122025 AL 12012026.xlsx" subido completamente.
+2026-01-13 08:21:21 | INFO | src.packages.saldosofcme_etl | Preparando entorno de reporte para Saldos Diarios x CTA ME para la fecha 12/01/2026.
+2026-01-13 08:21:21 | INFO | src.packages.saldosofcme_etl | Plantilla copiada a destino: O:\\Control Contable\Saldos Contables\2026\01\SALDIAME X_OFC 12012026.xlsx
+2026-01-13 08:21:21 | INFO | src.packages.saldosofcme_etl | Iniciando transformación de datos de saldos diarios x ofc me.
+2026-01-13 08:21:22 | INFO | src.packages.saldosofcme_etl | Transformación de datos de saldos diarios x ofc me completada.
+2026-01-13 08:21:36 | INFO | src.packages.saldosofcme_etl | Generando reporte final en Excel para Saldos Diarios x CTA ME para la fecha 12/01/2026.
+2026-01-13 08:23:13 | INFO | src.packages.saldosofcme_etl | Archivo "SALDIAME X_OFC 12012026.xlsx" subido completamente.
+2026-01-13 08:23:16 | INFO | src.packages.saldosofcme_etl | Enviando correo con los archivos adjuntos.
+2026-01-13 08:23:17 | INFO | src.packages.saldosofcme_etl | Preparando data de saldos diarios x ofc me.
+2026-01-13 08:23:51 | INFO | src.packages.saldosofcme_etl | Data lista de saldos diarios x ofc me.
+2026-01-13 08:23:51 | INFO | src.packages.saldosofcme_etl | ✅ Éxito: El servidor SQL reporta: Correo enviado exitosamente.
+2026-01-13 08:23:51 | INFO | src.packages.saldosofcme_etl | ✅ Archivo 'Q:\SALDIAME X_OFC 12012026.xlsx' eliminado con éxito.
+2026-01-13 08:23:51 | INFO | src.packages.saldosofcme_etl | ✅ Archivo 'Q:\SALDIAMN X_OFC 12012026.xlsx' eliminado con éxito.
+2026-01-13 08:23:51 | INFO | src.packages.saldosofcme_etl | ===== PAQUETE: Saldos Diarios x OFC ME FINALIZADO =====
+2026-01-13 08:23:51 | INFO | __main__ | ===== PAQUETE SALOFCME FINALIZADO OK =====
+2026-01-13 08:23:51 | INFO | __main__ | ========== RESUMEN EJECUCIÓN ==========
+2026-01-13 08:23:51 | INFO | __main__ | Tiempo total: 38.83 mins
+2026-01-13 08:23:51 | INFO | __main__ | Todos los paquetes se ejecutaron correctamente
+2026-01-13 15:25:58 | INFO | src.packages.qh80_etl | ===== EJECUTANDO PAQUETE: QH80 =====
+2026-01-13 15:25:58 | INFO | src.packages.qh80_etl | Preparando entorno de reporte para QH80.
+2026-01-13 15:25:58 | INFO | src.packages.qh80_etl | Plantilla copiada a destino: Z:\\ETLS\COMPLEMENTARIOS\TABLAS ADICIONALES\QH80-V.xlsx
+2026-01-13 15:25:58 | INFO | src.packages.qh80_etl | Leyendo datos del archivo de origen: X:\DETCTA_INV_0112.txt
+2026-01-13 15:25:59 | INFO | src.packages.qh80_etl | Iniciando transformación de datos de qh80.
+2026-01-13 15:25:59 | INFO | src.packages.qh80_etl | Transformación de datos de qh80 completada.
+2026-01-13 15:26:00 | INFO | src.packages.qh80_etl | Generando reporte final en Excel para QH80.
+2026-01-13 15:26:04 | INFO | src.packages.qh80_etl | ===== PAQUETE: QH80 FINALIZADO =====
+2026-01-13 15:28:35 | INFO | src.packages.qh80_etl | ===== EJECUTANDO PAQUETE: QH80 =====
+2026-01-13 15:28:35 | INFO | src.packages.qh80_etl | Preparando entorno de reporte para QH80.
+2026-01-13 15:28:35 | INFO | src.packages.qh80_etl | Plantilla copiada a destino: Z:\\ETLS\COMPLEMENTARIOS\TABLAS ADICIONALES\QH80-V.xlsx
+2026-01-13 15:28:35 | INFO | src.packages.qh80_etl | Leyendo datos del archivo de origen: X:\DETCTA_INV_0112.txt
+2026-01-13 15:28:36 | INFO | src.packages.qh80_etl | Iniciando transformación de datos de qh80.
+2026-01-13 15:28:37 | INFO | src.packages.qh80_etl | Transformación de datos de qh80 completada.
+2026-01-13 15:28:38 | INFO | src.packages.qh80_etl | Generando reporte final en Excel para QH80.
+2026-01-13 15:28:42 | INFO | src.packages.qh80_etl | ===== PAQUETE: QH80 FINALIZADO =====
+2026-01-13 16:02:40 | INFO | src.packages.scr_etl | ===== EJECUTANDO PAQUETE: S-C-R =====
+2026-01-13 16:02:40 | INFO | src.packages.scr_etl | Preparando entorno de reporte para S-C-R.
+2026-01-13 16:02:40 | INFO | src.packages.scr_etl | Plantilla copiada a destino: O:\\Control Contable\S-C-R\2026\01\SCR_12012026_CONTRATOS.xlsx
+2026-01-13 16:02:40 | INFO | src.packages.scr_etl | Leyendo datos del archivo de origen: X:\S-260112.txt
+2026-01-13 16:02:41 | INFO | src.packages.scr_etl | Leyendo datos del archivo de origen: X:\MOVSUSPENSO260112.txt
+2026-01-13 16:02:41 | INFO | src.packages.scr_etl | Iniciando transformación de datos de suspensos.
+2026-01-13 16:02:47 | INFO | src.packages.scr_etl | Transformación de datos de suspensos completada.
+2026-01-13 16:02:59 | INFO | src.packages.scr_etl | Generando reporte final en Excel para Suspensos y Mov Suspensos.
+2026-01-13 16:03:04 | INFO | src.packages.scr_etl | Leyendo datos del archivo de origen: X:\C-260112.txt
+2026-01-13 16:03:04 | INFO | src.packages.scr_etl | Iniciando transformación de datos de compensaciones.
+2026-01-13 16:03:08 | INFO | src.packages.scr_etl | Transformación de datos de compensaciones completada.
+2026-01-13 16:03:15 | INFO | src.packages.scr_etl | Generando reporte final en Excel para Compensaciones.
+2026-01-13 16:03:19 | INFO | src.packages.scr_etl | Leyendo datos del archivo de origen: X:\R-260112.txt
+2026-01-13 16:03:20 | INFO | src.packages.scr_etl | Leyendo datos del archivo de origen: X:\RISTRAS_0112.txt
+2026-01-13 16:03:21 | INFO | src.packages.scr_etl | Iniciando transformación de datos de rechazos.
+2026-01-13 16:03:26 | INFO | src.packages.scr_etl | Transformación de datos de rechazos completada.
+2026-01-13 16:03:45 | INFO | src.packages.scr_etl | Generando reporte final en Excel para Rechazos.
+2026-01-13 16:04:42 | INFO | src.packages.scr_etl | Archivo "SCR_12012026_CONTRATOS.xlsx" subido completamente.
+2026-01-13 16:04:44 | INFO | src.packages.scr_etl | ===== PAQUETE: S-C-R FINALIZADO =====
